@@ -362,7 +362,7 @@ PANT.hoy = function (m) {
     '<p style="margin-top:12px" class="row"><a class="btn ghost sm" href="#plan">Ver todo el plan</a><a class="btn ghost sm" href="calendario.ics" download>Añadir al calendario</a></p></div></div>';
   h += '<div class="sec"><h2>La ruta</h2><div class="card"><div class="tags">' + tramos().map(function (t) {
     return '<a class="chip" style="text-decoration:none;min-height:36px;display:inline-flex;align-items:center" href="#dia/' + t.n + '">' + esc(t.c) + ' · ' + fCorta(t.f) + (t.k > 1 ? ' a ' + fCorta(V.dias[t.n + t.k - 2].fecha) : '') + '</a>';
-  }).join('') + '</div><p style="margin-top:12px"><a class="btn ghost sm" href="#mapa">Ver el mapa</a></p></div></div>';
+  }).join('') + '</div><video class="vuelo" controls muted playsinline preload="none" poster="' + img(V.portada.foto, 'm') + '" src="vuelo_ruta.mp4" aria-label="Vídeo del recorrido en 3D, 19 segundos"></video><p class="sm muted" style="margin-top:6px">El recorrido en 3D, 19 segundos. Necesita conexión.</p><p style="margin-top:12px"><a class="btn ghost sm" href="#mapa">Ver el mapa</a></p></div></div>';
   h += '<div class="sec card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><b>Sin conexión</b></div><div class="offst sm" style="margin-top:6px"></div>' +
     '<div class="row" style="margin-top:12px;flex-wrap:wrap"><b>Datos compartidos</b><span id="syncTxt" class="chip"></span></div></div>';
   m.innerHTML = h;

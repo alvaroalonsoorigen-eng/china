@@ -183,3 +183,5 @@ mark{background:#FFE9A8;border-radius:3px}
   padding:12px 18px;border-radius:12px;z-index:120;font-size:.95rem;max-width:90vw;display:none}
 .toast.on{display:block}
 @media print{nav.tabs,.top,.net{display:none}body{padding:0}}
+
+.vuelo{display:block;width:100%;aspect-ratio:16/9;margin-top:12px;border-radius:12px;background:#E9E4DC;object-fit:cover}

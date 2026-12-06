@@ -31,6 +31,7 @@ json.dump({"ruta": {k: ruta[k] for k in ("tramos", "nodos", "diaTramo", "vista")
 for f in ("dm-sans-latin.woff2", "icon-180.png", "icon-192.png", "icon-512.png"):
     shutil.copyfile(os.path.join(F, f), os.path.join(OUT, f))
 shutil.copyfile(os.path.join(AQUI, "hero_720.mp4"), os.path.join(OUT, "hero_720.mp4"))
+shutil.copyfile(os.path.join(AQUI, "vuelo_ruta.mp4"), os.path.join(OUT, "vuelo_ruta.mp4"))
 cal, n = extras.ics(F)
 io.open(os.path.join(OUT, "calendario.ics"), "w", encoding="utf-8", newline="").write(cal)
 
