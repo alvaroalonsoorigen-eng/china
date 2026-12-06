@@ -1,0 +1,361 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//china27//guia//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:China 2027, compras
+X-WR-TIMEZONE:Europe/Madrid
+BEGIN:VEVENT
+UID:vuelo-zhangjiajie-a-pudong-del-viernes-13-20-20@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270325T080000Z
+DTEND:20270325T083000Z
+SUMMARY:China: Vuelo Zhangjiajie a Pudong del viernes 13\, 20:20
+DESCRIPTION:Vuelo Zhangjiajie a Pudong del viernes 13\, 20:20 (Finales de 
+ marzo\, 09:00 en España). HO2200 de Juneyao\, vuela todos los días meno
+ s los martes. Se compra cuando salga el horario de verano de 2027. Plan B
+ : FM9344 de las 22:25.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Vuelo Zhangjiajie a Pudong del viernes 13\, 20:20
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Vuelo Zhangjiajie a Pudong del viernes 13\, 20:20
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tianmen-con-hora-fija-miercoles-11@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270712T070000Z
+DTEND:20270712T073000Z
+SUMMARY:China: Tianmen con hora fija (miércoles 11)
+DESCRIPTION:Tianmen con hora fija (miércoles 11) (Desde el 12 de julio\, 
+ 09:00 en España). Abre 30 días antes y conviene tenerla antes del 28 de
+  julio. 288 yuanes con teleférico\, bus y escaleras. Si no llegáis a vu
+ estra franja\, no se entra.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Tianmen con hora fija (miércoles 11)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Tianmen con hora fija (miércoles 11)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mutianyu-lunes-2@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270718T070000Z
+DTEND:20270718T073000Z
+SUMMARY:China: Mutianyu (lunes 2)
+DESCRIPTION:Mutianyu (lunes 2) (18 de julio\, 09:00 en España). Hasta 15 
+ días antes\, un billete por pasaporte y día. El telesilla con tobogán 
+ (torre 6) se compra aparte del teleférico (torre 14).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Mutianyu (lunes 2)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Mutianyu (lunes 2)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tren-nocturno-d19-pekin-a-xi-an-martes-3-20-41@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270719T070000Z
+DTEND:20270719T073000Z
+SUMMARY:China: Tren nocturno D19 Pekín a Xi'an (martes 3\, 20:41)
+DESCRIPTION:Tren nocturno D19 Pekín a Xi'an (martes 3\, 20:41) (19 de jul
+ io\, 09:00 en España). Litera de primera: compartimento de cuatro con pu
+ erta. Si queréis ir solos\, hay que comprar las cuatro plazas. Alternati
+ va: D43 de las 20:29.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Tren nocturno D19 Pekín a Xi'an (martes 3\, 20:41)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Tren nocturno D19 Pekín a Xi'an (martes 3\, 20:41)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tren-nocturno-k385-xi-an-a-chengdu-jueves-5-21-03@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270721T070000Z
+DTEND:20270721T073000Z
+SUMMARY:China: Tren nocturno K385 Xi'an a Chengdú (jueves 5\, 21:03)
+DESCRIPTION:Tren nocturno K385 Xi'an a Chengdú (jueves 5\, 21:03) (21 de 
+ julio\, 09:00 en España). Litera blanda\, de cuatro con puerta. Confirma
+ d la hora de salida\, que alguna fuente da 21:40.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Tren nocturno K385 Xi'an a Chengdú (jueves 5\, 21:03
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Tren nocturno K385 Xi'an a Chengdú (jueves 5\, 21:03)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pandas-viernes-6-y-tren-chengdu-a-chongqing-sabado-7@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270723T070000Z
+DTEND:20270723T073000Z
+SUMMARY:China: Pandas (viernes 6) y tren Chengdú a Chongqing (sábado 7)
+DESCRIPTION:Pandas (viernes 6) y tren Chengdú a Chongqing (sábado 7) (23
+  de julio\, 09:00 en España). Los pandas abren la venta 14 días antes (
+ 55 yuanes) y el tren\, 15. El de Chengdú a Chongqing tiene muchos al dí
+ a.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Pandas (viernes 6) y tren Chengdú a Chongqing (sábad
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Pandas (viernes 6) y tren Chengdú a Chongqing (sábado
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ciudad-prohibida-domingo-1@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270725T120000Z
+DTEND:20270725T123000Z
+SUMMARY:China: Ciudad Prohibida (domingo 1)
+DESCRIPTION:Ciudad Prohibida (domingo 1) (25 de julio\, 20:00 de Pekín\, 
+ 14:00 en España). Las 14:00 en España. Solo en el miniprograma oficial\
+ , con pasaporte. 60 yuanes más 10 por el Tesoro y 10 por los Relojes. Ci
+ erra los lunes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Ciudad Prohibida (domingo 1)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Ciudad Prohibida (domingo 1)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tren-chongqing-este-a-fenghuang-lunes-9@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270725T070000Z
+DTEND:20270725T073000Z
+SUMMARY:China: Tren Chongqing Este a Fenghuang (lunes 9)
+DESCRIPTION:Tren Chongqing Este a Fenghuang (lunes 9) (25 de julio\, 09:00
+  en España). El más crítico: solo tres directos al día. Primer minuto
+ . Plan B\, transbordo en Huaihua Sur. Ese mismo día\, la reserva gratuit
+ a del Museo Nacional de China.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Tren Chongqing Este a Fenghuang (lunes 9)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Tren Chongqing Este a Fenghuang (lunes 9)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:templo-del-lama-lunes-2-y-tren-a-furongzhen-martes-10@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270726T070000Z
+DTEND:20270726T073000Z
+SUMMARY:China: Templo del Lama (lunes 2) y tren a Furongzhen (martes 10)
+DESCRIPTION:Templo del Lama (lunes 2) y tren a Furongzhen (martes 10) (26 
+ de julio\, 09:00 en España). El Lama abre 7 días antes a medianoche de 
+ Pekín (las 18:00 del 25 en España). El tren de Fenghuang a Furongzhen t
+ iene pocos de mañana.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Templo del Lama (lunes 2) y tren a Furongzhen (marte
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Templo del Lama (lunes 2) y tren a Furongzhen (martes
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:templo-del-cielo-y-palacio-de-verano-martes-3@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270727T070000Z
+DTEND:20270727T073000Z
+SUMMARY:China: Templo del Cielo y Palacio de Verano (martes 3)
+DESCRIPTION:Templo del Cielo y Palacio de Verano (martes 3) (27 de julio\,
+  09:00 en España). De 1 a 7 días antes\, en sus miniprogramas oficiales
+ \, con pasaporte. Unos 34 y 60 yuanes con las entradas combinadas.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Templo del Cielo y Palacio de Verano (martes 3)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Templo del Cielo y Palacio de Verano (martes 3)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:guerreros-de-terracota-jueves-5-08-30@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270729T070000Z
+DTEND:20270729T073000Z
+SUMMARY:China: Guerreros de Terracota (jueves 5\, 08:30)
+DESCRIPTION:Guerreros de Terracota (jueves 5\, 08:30) (29 de julio\, 09:00
+  en España). Hasta 7 días antes en la web o el WeChat oficiales. 120 yu
+ anes\, con el pasaporte en la puerta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Guerreros de Terracota (jueves 5\, 08:30)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Guerreros de Terracota (jueves 5\, 08:30)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:museo-de-historia-de-shaanxi-jueves-5@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270731T090000Z
+DTEND:20270731T093000Z
+SUMMARY:China: Museo de Historia de Shaanxi (jueves 5)
+DESCRIPTION:Museo de Historia de Shaanxi (jueves 5) (31 de julio\, 17:00 d
+ e Pekín\, 11:00 en España). Gratis\, pero con reserva 5 días antes en 
+ su miniprograma (sede principal). Ojo: a las 17:00 de Pekín seguís en e
+ l avión (aterrizáis a las 18:50)\, así que se reserva nada más aterri
+ zar\, antes de salir del aeropuerto. Los murales Tang se pagan aparte.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Museo de Historia de Shaanxi (jueves 5)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Museo de Historia de Shaanxi (jueves 5)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opcional-tren-nocturno-k1374-zhangjiajie-a-shanghai-viernes-@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270729T070000Z
+DTEND:20270729T073000Z
+SUMMARY:China: Opcional: tren nocturno K1374 Zhangjiajie a Shanghái (vier
+ nes 13)
+DESCRIPTION:Opcional: tren nocturno K1374 Zhangjiajie a Shanghái (viernes
+  13) (29 de julio\, 09:00 en España). Solo si preferís el tren al vuelo
+  de las 20:20: unas 20 horas en litera\, llegada a Shanghai Songjiang hac
+ ia las 14:30 del sábado. Ahorra un hotel y cuesta la mañana del sábado
+ .
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Opcional: tren nocturno K1374 Zhangjiajie a Shanghái
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Opcional: tren nocturno K1374 Zhangjiajie a Shanghái 
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:franjas-del-parque-de-zhangjiajie-jueves-12-y-viernes-13@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270805T070000Z
+DTEND:20270805T073000Z
+SUMMARY:China: Franjas del parque de Zhangjiajie (jueves 12 y viernes 13)
+DESCRIPTION:Franjas del parque de Zhangjiajie (jueves 12 y viernes 13) (Ha
+ cia el 5 de agosto\, 09:00 en España). Una reserva por cada día que se 
+ entre\, unos 7 días antes en el miniprograma oficial. Las de 07:00 a 10:
+ 00 se agotan. Entrada de 236 yuanes que vale cuatro días.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Franjas del parque de Zhangjiajie (jueves 12 y viern
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Franjas del parque de Zhangjiajie (jueves 12 y vierne
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:museo-de-shanghai-este-domingo-15@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270808T070000Z
+DTEND:20270808T073000Z
+SUMMARY:China: Museo de Shanghái Este (domingo 15)
+DESCRIPTION:Museo de Shanghái Este (domingo 15) (Hacia el 8 de agosto\, 0
+ 9:00 en España). Gratuito\, pero en vacaciones de verano pide reserva co
+ n pasaporte. Cierra los martes.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Museo de Shanghái Este (domingo 15)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Museo de Shanghái Este (domingo 15)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:alipay-o-wechat-pay-con-tarjeta-europea-vinculada@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270729T070000Z
+DTEND:20270729T073000Z
+SUMMARY:China: Alipay o WeChat Pay con tarjeta europea vinculada
+DESCRIPTION:Alipay o WeChat Pay con tarjeta europea vinculada (Antes de sa
+ lir\, 09:00 en España). En China el efectivo es casi folclore. Vincular 
+ y probar la tarjeta desde España.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Alipay o WeChat Pay con tarjeta europea vinculada
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: Alipay o WeChat Pay con tarjeta europea vinculada
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:esim-y-vpn-contratadas-desde-espana@china27
+DTSTAMP:20261206T000000Z
+DTSTART:20270729T070000Z
+DTEND:20270729T073000Z
+SUMMARY:China: eSIM y VPN contratadas desde España
+DESCRIPTION:eSIM y VPN contratadas desde España (Antes de salir\, 09:00 e
+ n España). Para WhatsApp\, Google Maps e Instagram. Dentro de China ya n
+ o se puede contratar.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: eSIM y VPN contratadas desde España
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ahora: eSIM y VPN contratadas desde España
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

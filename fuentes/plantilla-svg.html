@@ -3,13 +3,20 @@
 <head>
 <meta charset="utf-8">
 /*__FAVICON__*/
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Plan de viaje privado: China, agosto de 2027">
+<meta name="theme-color" content="#C53026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="China 27">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>China 2027 · Plan de viaje</title>
 <style>
 /*__FONT__*/
 :root{
   --paper:#F9F7F4; --card:#FFFFFF; --ink:#14181F; --ink2:#3F4550;
-  --mute:#6F7682; --line:#E9E4DC; --line2:#F2EEE7;
+  --mute:#5C6370; --line:#E9E4DC; --line2:#F2EEE7;
   /* identidad heredada del planner de referencia: rojo China + ambar */
   --brand:#C53026; --brand2:#F3A216;
   --grad:linear-gradient(135deg,#C53026,#F3A216);
@@ -129,7 +136,7 @@ details.xcard.plegable>summary h4{font-size:1rem}
   .tw td:empty,.tw td.vacia{display:none}
 }
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:640;
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:640;
   background:var(--okbg);color:var(--ok)}
 .badge.no{background:#FAE9E6;color:#A03327}
 .badge.dim{background:#EFEEEA;color:var(--mute)}
@@ -210,7 +217,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .day figcaption{font-size:.75rem;color:var(--mute);margin-top:6px;padding:0 2px}
 .move{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:.8rem;color:var(--mute);font-weight:600}
 /* ciudad del día, cambio de ciudad, alojamiento y spa */
-.dcity{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.7rem;letter-spacing:.13em;
+.dcity{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.76rem;letter-spacing:.12em;
   text-transform:uppercase;font-weight:720;color:var(--rc,var(--ink2))}
 .dcity i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
 .dcity span{color:var(--mute);font-weight:600;letter-spacing:.08em}
@@ -281,7 +288,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .check{border:1px solid var(--line);border-radius:var(--rad);background:var(--card);overflow:hidden}
 .check li{list-style:none;display:flex;gap:14px;padding:17px 20px;align-items:flex-start}
 .check li+li{border-top:1px solid var(--line2)}
-.check .when{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;
+.check .when{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;
   color:var(--brand);flex:none;width:110px;padding-top:3px}
 .check strong{display:block;margin-bottom:2px}
 .check p{font-size:.89rem;color:var(--ink2);max-width:none}
@@ -313,7 +320,7 @@ footer{padding:56px 0 76px;border-top:1px solid var(--line);color:var(--mute);fo
 .prox span{font-size:.8rem;color:var(--mute)}
 .prox .vacio{color:var(--mute);font-size:.92rem}
 .rutacard{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
-.rclabel{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:8px}
+.rclabel{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:8px}
 .rutaChips{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
 .rutaChips a{text-decoration:none;color:var(--ink);font-weight:680;font-size:.95rem;padding:2px 4px;border-radius:8px}
 .rutaChips a small{display:block;font-size:.68rem;color:var(--mute);font-weight:600}
@@ -334,6 +341,11 @@ footer{padding:56px 0 76px;border-top:1px solid var(--line);color:var(--mute);fo
 /* checks */
 .ck{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;padding:0;margin-top:2px}
 .ck svg{opacity:0}
+.ck{position:relative}.ck::after{content:"";position:absolute;inset:-9px}
+.dhecho{min-height:44px}
+details.plegable>summary{min-height:44px}
+.offst{margin-top:10px;font-size:.88rem;font-weight:640}.offst.ok{color:var(--ok)}
+.calbtn{display:inline-flex;margin-top:18px;text-decoration:none}
 .ck.on{background:var(--st-ok);border-color:var(--st-ok)}
 .ck.on svg{opacity:1}
 .check li.hecho strong,.check li.hecho p{color:var(--mute)}
@@ -390,7 +402,7 @@ footer{padding:56px 0 76px;border-top:1px solid var(--line);color:var(--mute);fo
 .trc .tn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--brand)}
 .trc .tn.sin{background:#8A8C93}
 .trc .tn.sin svg{width:18px;height:18px}
-.trc .td{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.trc .td{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mute)}
 .trc h4{margin:2px 0 4px;font-size:1rem;line-height:1.3}
 .trc .tt{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--brand);font-size:.88rem}
 .trc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0 0;font-size:.84rem;color:var(--ink2)}
@@ -405,7 +417,7 @@ footer{padding:56px 0 76px;border-top:1px solid var(--line);color:var(--mute);fo
     box-shadow:0 -4px 20px rgba(0,0,0,.05);
     padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px))}
   .bottomnav .bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
-    font-size:.62rem;font-weight:700;letter-spacing:.04em;color:var(--mute);
+    font-size:.7rem;font-weight:700;letter-spacing:.03em;color:var(--mute);
     text-decoration:none;-webkit-tap-highlight-color:transparent;
     transition:color .2s cubic-bezier(.16,1,.3,1),transform .15s ease}
   .bottomnav .bn:active{transform:scale(0.92)}
@@ -583,7 +595,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
   .seasonbar .in{padding:8px 16px;gap:10px;flex-wrap:nowrap}
   .seg button{padding:7px 15px;font-size:.75rem}
   /* la línea de fechas cabe en una sola línea: el mapa fijo necesita ese sitio */
-  .seasonbar .now{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  .seasonbar .now{font-size:.76rem;white-space:normal;line-height:1.35;
     min-width:0;flex:1 1 auto}
 }
 
@@ -591,7 +603,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
 /* ===== estética tipo app (paleta del planner de referencia) ===== */
 .tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
 .tl li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;align-items:start}
-.tl .tlh{font-size:.72rem;font-weight:800;letter-spacing:.02em;color:var(--rc,var(--brand));
+.tl .tlh{font-size:.82rem;font-weight:800;letter-spacing:.02em;color:color-mix(in srgb,var(--rc,var(--brand)) 80%,#000);
   background:color-mix(in srgb,var(--rc,var(--brand)) 10%,#fff);border-radius:8px;padding:4px 6px;text-align:center;line-height:1.25;margin-top:1px}
 .tl li>div{font-size:.93rem;color:var(--ink2);line-height:1.55}
 .tl li.tlsin{grid-template-columns:1fr}
@@ -607,7 +619,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
   .day{background:var(--card);border:1px solid var(--line)!important;border-radius:18px;padding:14px 14px 16px!important;
     margin:0 0 14px!important;box-shadow:0 1px 2px rgba(20,24,31,.04),0 8px 24px -18px rgba(20,24,31,.25);gap:12px!important}
   .day.on{border-color:color-mix(in srgb,var(--rc,var(--brand)) 55%,var(--line))!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--rc,var(--brand)) 18%,transparent)}
-  .day .daynum{order:-2;padding:0;font-size:.68rem}
+  .day .daynum{order:-2;padding:0;font-size:.76rem}
   .day .daynum b{font-size:1.25rem}
   .day figure{order:-1;margin:0 -14px;border-radius:0;box-shadow:none}
   .day figure img{border-radius:0;aspect-ratio:16/9}
@@ -640,7 +652,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
 @media(max-width:760px){
   .check li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:14px 16px}
   .check li .ck{grid-row:1 / span 2}
-  .check li .when{grid-column:2;width:auto;min-width:0;margin:0;font-size:.64rem}
+  .check li .when{grid-column:2;width:auto;min-width:0;margin:0;font-size:.74rem}
   .check li>div{grid-column:2}
   .check li .del{grid-column:2;justify-self:start;margin:4px 0 0}
   .check strong{font-size:.98rem}
@@ -662,8 +674,8 @@ html.mapafs,html.mapafs body{overflow:hidden}
 
 <header class="hero" id="top">
   <img id="heroImg" alt="">
-  <video class="herovid" autoplay muted loop playsinline preload="auto"
-         src="/*__VIDEO__*/" aria-hidden="true" tabindex="-1"></video>
+  <video class="herovid" autoplay muted loop playsinline preload="none"
+         src="hero_wall.mp4" aria-hidden="true" tabindex="-1"></video>
   <div class="scrim"></div>
   <div class="inner">
     <div class="eyebrow" style="color:rgba(255,255,255,.8)">Plan de viaje · dos personas</div>
@@ -827,6 +839,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
       <h2>Lo que hay que hacer y cuándo</h2>
       <p class="lede">Varios de estos puntos tienen fecha límite real. El de los trenes es el que
       más viajes ha arruinado en temporada alta china.</p>
+      <a class="btn calbtn" href="calendario.ics" download>Añadir las fechas al calendario, con alarmas</a>
     </div>
     <ul class="check rv" id="checklist" style="margin-top:32px"></ul>
 
@@ -838,7 +851,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
     <div class="narrow stack" style="margin-top:56px"><h2>Antes de volar: apps y dinero</h2>
       <p class="lede">Todo esto se configura desde España: dentro de China no se puede contratar una VPN ni descargar muchas apps.</p></div>
     <div class="grid g2 rv" style="margin-top:28px">
-      <div class="card"><div class="eyebrow">Instalarla como app</div><h3 style="margin:8px 0 6px">Esta guía, sin conexión</h3><p>En cada iPhone: abrid la web en Safari, botón Compartir, «Añadir a pantalla de inicio». Abridla una vez desde el icono y pasad por todas las secciones. Funciona sin internet y sin VPN; lo único que necesita conexión es guardar los checks y el detalle de OpenStreetMap.</p></div>
+      <div class="card"><div class="eyebrow">Instalarla como app</div><h3 style="margin:8px 0 6px">Esta guía, sin conexión</h3><p>En cada iPhone: abrid la web en Safari, botón Compartir, «Añadir a pantalla de inicio», y abridla una vez desde el icono con conexión. Desde ese momento funciona sin internet y sin VPN; con red solo se usa para guardar los checks y el detalle de OpenStreetMap. No mandéis el archivo suelto por WhatsApp: en el iPhone no se abre bien.</p><p class="offst" id="offEstado">Comprobando si está guardada en este móvil…</p></div>
       <div class="card"><div class="eyebrow">WeChat</div><h3 style="margin:8px 0 6px">Con tiempo, y con avalista</h3><p>Cada uno con su número español. Al registrarse pide que un avalista escanee un QR: alguien con WeChat desde hace más de seis meses, identidad verificada y que no haya avalado a nadie en el último mes, uno distinto para cada uno. Usadla unas semanas antes de vincular la tarjeta: las cuentas nuevas sin actividad son las que se bloquean. Hace falta para la reserva de Tiananmen y para los miniprogramas de entradas.</p></div>
       <div class="card"><div class="eyebrow">Alipay</div><h3 style="margin:8px 0 6px">El pago de todo, y Didi y metro dentro</h3><p>Verificación con la foto del pasaporte (sin reflejos, el nombre en el mismo orden) y una Visa o Mastercard a nombre de cada uno, la virtual normal, nunca una de un solo uso. Comisión de un 3 % en pagos de más de 200 yuanes con tarjeta extranjera: mejor pagar por debajo cuando se pueda. Localizad antes los miniprogramas de Didi, metro y traductor.</p></div>
       <div class="card"><div class="eyebrow">Tarjetas</div><h3 style="margin:8px 0 6px">Una principal y otra de emergencia</h3><p>Una tarjeta sin comisión de cambio (tipo Revolut) como principal en Alipay, cada uno la suya, y la del banco de siempre solo de emergencia, avisando de fechas y destino. En Revolut Standard, el cambio de divisa en fin de semana lleva un 1 % más: convertid entre semana. Comprobad el límite diario de compra online.</p></div>
@@ -1506,7 +1519,7 @@ function showRoute(id){
     var f=el('figure');
     var album=[[D.img,D.cap]].concat((D.f||[]).filter(function(p){return IMG[p[0]]}));
     var im=el('img'); im.src=src(D.img); im.alt=D.cap; im.loading='lazy';
-    im.onclick=function(){openV(album,0)};
+    im.tabIndex=0;im.setAttribute('role','button');im.onclick=function(){openV(album,0)};
     f.appendChild(im); f.appendChild(el('figcaption',null,D.cap+(album.length>1?' · '+album.length+' fotos':'')));
     if(album.length>1){
       var th=el('div','dthumbs');
@@ -1560,7 +1573,7 @@ PLACES.forEach(function(P){
   albumP.forEach(function(pair,j){
     var f=el('figure');
     var im=el('img'); im.src=src(pair[0]); im.alt=pair[1]; im.loading='lazy';
-    im.onclick=function(){openV(albumP,j)};
+    im.tabIndex=0;im.setAttribute('role','button');im.onclick=function(){openV(albumP,j)};
     f.appendChild(im); f.appendChild(el('figcaption',null,pair[1]));
     g.appendChild(f);
   });
@@ -1577,12 +1590,14 @@ function pintaV(){
   vw.querySelector('.cnt').textContent=(vIdx+1)+' / '+vAlbum.length;
   vw.classList.toggle('uno',vAlbum.length<2);
 }
+var vVuelta=null;
 function openV(album,i){
+  vVuelta=document.activeElement; setTimeout(function(){vw.querySelector('.vclose').focus()},30);
   if(typeof album==='string')album=[[album,i||'']],i=0;   // compatibilidad: openV(clave, pie)
   vAlbum=album; vIdx=i||0; pintaV(); vw.classList.add('on');
 }
 function pasaV(n){if(vAlbum.length<2)return;vIdx=(vIdx+n+vAlbum.length)%vAlbum.length;pintaV()}
-function cierraV(){vw.classList.remove('on')}
+function cierraV(){vw.classList.remove('on');if(vVuelta&&vVuelta.focus)vVuelta.focus()}
 vw.querySelector('.vprev').onclick=function(e){e.stopPropagation();pasaV(-1)};
 vw.querySelector('.vnext').onclick=function(e){e.stopPropagation();pasaV(1)};
 vw.querySelector('.vclose').onclick=function(e){e.stopPropagation();cierraV()};
@@ -1590,6 +1605,7 @@ vw.addEventListener('click',function(e){if(e.target===vw)cierraV()});
 document.addEventListener('keydown',function(e){
   if(!vw.classList.contains('on'))return;
   if(e.key==='Escape')cierraV();
+  else if(e.key==='Tab'){var bs=$$('button',vw),k=bs.indexOf(document.activeElement);e.preventDefault();bs[(k+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}
   else if(e.key==='ArrowRight'){e.preventDefault();pasaV(1)}
   else if(e.key==='ArrowLeft'){e.preventDefault();pasaV(-1)}
 });
@@ -1606,7 +1622,7 @@ function setSeason(s){
   var S=SEASONS[s];
   $('#bt-may').setAttribute('aria-pressed', s==='may'?'true':'false');
   $('#bt-ago').setAttribute('aria-pressed', s==='ago'?'true':'false');
-  $('#seasonNow').innerHTML='<b>'+S.rango+'</b> · '+S.dias+' días en China · '+S.vac+' días de vacaciones';
+  $('#seasonNow').innerHTML='<b>'+S.rango+'</b> · '+S.dias+' noches en China · '+S.vac+' días de vacaciones';
   $('#heroImg').src=src(S.hero); $('#heroImg').alt=S.heroAlt;
   $('#heroTitle').textContent=S.title;
   $('#heroPills').innerHTML=S.pills.map(function(p){return '<span class="pill">'+p+'</span>'}).join('');
@@ -1623,7 +1639,7 @@ function setSeason(s){
   $('#winCards').innerHTML=S.winCards;
   $('#checklist').innerHTML=S.check.map(function(c){
     var k='c:'+slug(c[1]);
-    return '<li data-k="'+k+'"><button type="button" class="ck" data-k="'+k+'" aria-label="Marcar como hecho">'+ICOCK+'</button><span class="when">'+c[0]+'</span><div><strong>'+c[1]+'</strong><p>'+c[2]+'</p></div></li>';}).join('');
+    return '<li data-k="'+k+'"><button type="button" class="ck" data-k="'+k+'" aria-label="Marcar como hecho: '+c[1].replace(/"/g,'')+'">'+ICOCK+'</button><span class="when">'+c[0]+'</span><div><strong>'+c[1]+'</strong><p>'+c[2]+'</p></div></li>';}).join('');
   if(window.DBV)DBV.pinta();
   showRoute(current);
 }
@@ -1730,9 +1746,10 @@ setSeason('ago');
   function pintaChecks(){
     var e=estado();
     document.querySelectorAll('.ck[data-k]').forEach(function(b){
-      var on=!!e.checks[b.getAttribute('data-k')]; b.classList.toggle('on',on);
+      var on=!!e.checks[b.getAttribute('data-k')]; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
       var li=b.closest('li'); if(li)li.classList.toggle('hecho',on);
       var dia=b.closest('.day'); if(dia)dia.classList.toggle('hecho',on);
+      var dh=b.closest('.dhecho'); if(dh)dh.setAttribute('aria-pressed',on?'true':'false');
     });
   }
   function fechaDe(c){
@@ -1776,7 +1793,7 @@ setSeason('ago');
     var ul=document.getElementById('plist'); if(!ul)return;
     var e=estado();
     ul.innerHTML=(e.pendientes||[]).map(function(x){var k='p:'+x.id;
-      return '<li data-k="'+k+'"><button type="button" class="ck" data-k="'+k+'" aria-label="Marcar como hecho">'+ICOCK+'</button><div><strong>'+esc(x.txt)+'</strong></div><button type="button" class="del" data-p="'+x.id+'">Quitar</button></li>'}).join('')
+      return '<li data-k="'+k+'"><button type="button" class="ck" data-k="'+k+'" aria-label="Marcar como hecho: '+esc(x.txt)+'">'+ICOCK+'</button><div><strong>'+esc(x.txt)+'</strong></div><button type="button" class="del" data-p="'+x.id+'">Quitar</button></li>'}).join('')
       || '<li><div><p>Aún no hay nada en vuestra lista.</p></div></li>';
   }
   var filtro='Todas';
@@ -1793,7 +1810,7 @@ setSeason('ago');
     lista.innerHTML=ciudades.filter(function(c){return filtro==='Todas'||c===filtro}).map(function(c){
       var ts=todos.filter(function(t){return t.c===c}); if(!ts.length)return '';
       return '<div class="vgrupo"><h4>'+c+'</h4><ul>'+ts.map(function(t){
-        return '<li>'+esc(t.txt)+(t.url?' <a href="'+esc(t.url)+'" target="_blank" rel="noopener">Ver vídeo</a>':'')+(t.id?'<button type="button" class="del" data-t="'+t.id+'">Quitar</button>':'')+'</li>'}).join('')+'</ul></div>';
+        return '<li>'+esc(t.txt)+(/^https?:\/\//i.test(t.url||'')?' <a href="'+esc(t.url)+'" target="_blank" rel="noopener">Ver vídeo</a>':'')+(t.id?'<button type="button" class="del" data-t="'+t.id+'">Quitar</button>':'')+'</li>'}).join('')+'</ul></div>';
     }).join('');
   }
   function pinta(){pintaChecks();pintaProx();pintaRuta();pintaPend();pintaTips()}
@@ -1808,7 +1825,7 @@ setSeason('ago');
   });
   var pf=document.getElementById('pform'); if(pf)pf.addEventListener('submit',function(ev){ev.preventDefault();var i=document.getElementById('ptexto');if(!i.value.trim())return;op({t:'p+',x:{id:Date.now().toString(36),txt:i.value.trim()}});i.value=''});
   var vf=document.getElementById('vform'); if(vf)vf.addEventListener('submit',function(ev){ev.preventDefault();var tx=document.getElementById('vtexto'),u=document.getElementById('vurl'),c=document.getElementById('vciudad');
-    if(!tx.value.trim())return;op({t:'t+',x:{id:Date.now().toString(36),c:c.value,txt:tx.value.trim(),url:u.value.trim()}});tx.value='';u.value=''});
+    if(!tx.value.trim())return;op({t:'t+',x:{id:Date.now().toString(36),c:c.value,txt:tx.value.trim(),url:/^https?:\/\//i.test(u.value.trim())?u.value.trim():''}});tx.value='';u.value=''});
   var ts=document.getElementById('tokSave'); if(ts)ts.onclick=function(){var v=document.getElementById('tokIn').value.trim(),q=document.getElementById('quienIn').value.trim();
     try{if(v)localStorage.setItem(LS.tok,v);if(q)localStorage.setItem(LS.quien,q)}catch(e){}document.getElementById('tokIn').value='';carga().then(sube)};
   var td=document.getElementById('tokDel'); if(td)td.onclick=function(){try{localStorage.removeItem(LS.tok)}catch(e){}resumen()};
@@ -1877,6 +1894,19 @@ setSeason('ago');
   }
   addEventListener('scroll',function(){requestAnimationFrame(marca)},{passive:true});
   marca();
+})();
+</script>
+<script>
+/* fotos pulsables también con teclado */
+document.addEventListener('keydown',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.getAttribute('role')==='button'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}});
+/* modo sin conexión: el service worker guarda la guía en el móvil */
+(function(){
+  var est=document.getElementById('offEstado');
+  function pon(t,ok){if(est){est.textContent=t;est.classList.toggle('ok',!!ok)}}
+  if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)){pon('Abierta como archivo suelto: para usarla sin conexión, abrid la web e instaladla.');return}
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+  function mira(){caches.match('index.html',{ignoreSearch:true}).then(function(r){pon(r?'Lista para usar sin conexión en este móvil.':'Guardándola para usarla sin conexión…',!!r);if(!r)setTimeout(mira,3000)})}
+  navigator.serviceWorker.register('sw.js').then(mira,function(){pon('Este navegador no permite guardarla sin conexión.')});
 })();
 </script>
 </body>

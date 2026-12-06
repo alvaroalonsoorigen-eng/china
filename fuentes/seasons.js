@@ -35,7 +35,7 @@ may:{
   ["Al llegar","Reservar los pandas de Qinling por WeChat","Solo rutas 4 y 7. No tiene taquilla física y cierra los lunes."]]
 },
 ago:{
- label:"AGOSTO", rango:"sáb 31 jul → dom 15 ago de 2027", dias:15, vac:10,
+ label:"AGOSTO", rango:"31 jul a 16 ago de 2027", dias:15, vac:10,
  hero:"jinshanling_1", heroAlt:"La Gran Muralla en Jinshanling al amanecer",
  title:"China 2027: de Pekín a Shanghái",
  pills:["31 jul a 16 ago","15 noches","8 ciudades","2 viajeros"],
@@ -59,7 +59,7 @@ ago:{
  check:[
   ["Ya","Vuelos comprados","Madrid a Pekín el sábado 31 de julio y Shanghái a Barcelona el lunes 16 de agosto a las 00:40, con Air China."],
   ["Ahora","Pedir vacaciones del 2 al 13 de agosto","Diez días laborables. El lunes 16 es festivo en Aragón (calendario laboral de 2027 ya publicado)."],
-  ["Ahora","Reservar los hoteles con cancelación gratuita","Doce noches, lista completa al final de la ruta. En agosto suben de precio y los de vistas en Fenghuang y Furong vuelan."],
+  ["Ahora","Reservar los hoteles con cancelación gratuita","Trece noches de hotel (las otras dos son de tren nocturno), lista completa al final de la ruta. En agosto suben de precio y los de vistas en Fenghuang y Furong vuelan."],
   ["Ahora","Cuenta en 12306 con pasaporte, y Trip.com de respaldo","La verificación de 12306 tarda. El nombre tiene que coincidir letra a letra con el del pasaporte."],
   ["Finales de marzo","Vuelo Zhangjiajie a Pudong del viernes 13, 20:20","HO2200 de Juneyao, vuela todos los días menos los martes. Se compra cuando salga el horario de verano de 2027. Plan B: FM9344 de las 22:25."],
   ["Desde el 12 de julio","Tianmen con hora fija (miércoles 11)","Abre 30 días antes y conviene tenerla antes del 28 de julio. 288 yuanes con teleférico, bus y escaleras. Si no llegáis a vuestra franja, no se entra."],
@@ -72,11 +72,11 @@ ago:{
   ["26 de julio","Templo del Lama (lunes 2) y tren a Furongzhen (martes 10)","El Lama abre 7 días antes a medianoche de Pekín (las 18:00 del 25 en España). El tren de Fenghuang a Furongzhen tiene pocos de mañana."],
   ["27 de julio","Templo del Cielo y Palacio de Verano (martes 3)","De 1 a 7 días antes, en sus miniprogramas oficiales, con pasaporte. Unos 34 y 60 yuanes con las entradas combinadas."],
   ["29 de julio","Guerreros de Terracota (jueves 5, 08:30)","Hasta 7 días antes en la web o el WeChat oficiales. 120 yuanes, con el pasaporte en la puerta."],
-  ["31 de julio, 17:00 de Pekín","Museo de Historia de Shaanxi (jueves 5)","Gratis, pero con reserva 5 días antes en su miniprograma (sede principal). Ese día ya estaréis en Pekín. Los murales Tang se pagan aparte."],
+  ["31 de julio, 17:00 de Pekín","Museo de Historia de Shaanxi (jueves 5)","Gratis, pero con reserva 5 días antes en su miniprograma (sede principal). Ojo: a las 17:00 de Pekín seguís en el avión (aterrizáis a las 18:50), así que se reserva nada más aterrizar, antes de salir del aeropuerto. Los murales Tang se pagan aparte."],
   ["29 de julio","Opcional: tren nocturno K1374 Zhangjiajie a Shanghái (viernes 13)","Solo si preferís el tren al vuelo de las 20:20: unas 20 horas en litera, llegada a Shanghai Songjiang hacia las 14:30 del sábado. Ahorra un hotel y cuesta la mañana del sábado."],
   ["Hacia el 5 de agosto","Franjas del parque de Zhangjiajie (jueves 12 y viernes 13)","Una reserva por cada día que se entre, unos 7 días antes en el miniprograma oficial. Las de 07:00 a 10:00 se agotan. Entrada de 236 yuanes que vale cuatro días."],
   ["Hacia el 8 de agosto","Museo de Shanghái Este (domingo 15)","Gratuito, pero en vacaciones de verano pide reserva con pasaporte. Cierra los martes."],
-  ["El mismo día","Lo que no hace falta reservar","Torre de Shanghái (mejor el mismo día por la niebla), Furong (108 yuanes), pase de Fenghuang (128), muralla de Xi'an (54 más la bici), museo de las Tres Gargantas (sin reserva desde 2025), teleférico del Yangtsé (o 2 días antes a las 07:45 por WeChat) y los spas."],
+  ["El mismo día","Lo que no hace falta reservar","Torre de Shanghái (mejor el mismo día por la niebla), Furong (108 yuanes), muralla de Xi'an (54 más la bici), museo de las Tres Gargantas (sin reserva desde 2025), teleférico del Yangtsé (o 2 días antes a las 07:45 por WeChat) y los spas."],
   ["Antes de salir","Alipay o WeChat Pay con tarjeta europea vinculada","En China el efectivo es casi folclore. Vincular y probar la tarjeta desde España."],
   ["Antes de salir","eSIM y VPN contratadas desde España","Para WhatsApp, Google Maps e Instagram. Dentro de China ya no se puede contratar."]]
 }};

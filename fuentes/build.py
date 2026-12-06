@@ -24,10 +24,8 @@ fuente = ("@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 10
 assert tpl.count("/*__FONT__*/") == 1, "falta el marcador /*__FONT__*/"
 tpl = tpl.replace("/*__FONT__*/", fuente)
 
-# El video del heroe (Muralla en slow motion, Pexels) viaja embebido igual que las fotos
-vid = base64.b64encode(open(os.path.join(BASE, "hero_wall.mp4"), "rb").read()).decode()
-assert tpl.count("/*__VIDEO__*/") == 1, "falta el marcador /*__VIDEO__*/"
-tpl = tpl.replace("/*__VIDEO__*/", "data:video/mp4;base64," + vid)
+# El video de portada va como archivo aparte (hero_wall.mp4 junto a index.html): asi la
+# pagina se pinta sin esperar 12 MB. Sin el archivo, se ve la foto de portada.
 
 mapa = json.load(open(os.path.join(BASE, "mapa.json")))
 tpl = tpl.replace("/*__MAPDATA__*/{}", json.dumps(mapa, separators=(",", ":"), ensure_ascii=False))
@@ -46,6 +44,8 @@ tpl = tpl.replace("/*__FAVICON__*/",
                   '<link rel="icon" href="data:image/svg+xml,%s">' % urllib.parse.quote(flag_svg))
 
 imgs = json.load(open(os.path.join(BASE, "imgs.json")))
+# solo viajan las fotos que algun dato cita
+imgs = {k: v for k, v in imgs.items() if ('"%s"' % k) in tpl or ("'%s'" % k) in tpl}
 blob = "var IMG=" + json.dumps({k: {"b64": v["b64"]} for k, v in imgs.items()},
                                separators=(",", ":")) + ";"
 out = tpl.replace("/*__IMGDATA__*/", blob)
@@ -53,5 +53,7 @@ assert "IMGDATA" not in out and "__ROUTES__" not in out and "__MAPDATA__" not in
 
 destino = os.path.join(os.path.dirname(BASE), os.environ.get("OUTNAME", "index.html"))
 io.open(destino, "w", encoding="utf-8").write(out)
+import extras
+extras.genera(BASE, os.path.dirname(destino), out)
 print("%s: %.2f MB · %d fotos · %d itinerarios en el mapa"
       % (os.path.basename(destino), os.path.getsize(destino) / 1048576, len(imgs), len(mapa["rutas"])))
