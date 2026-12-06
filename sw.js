@@ -1,6 +1,6 @@
 /* Service worker de la guía: la guarda en el móvil para usarla sin conexión.
-   Lo genera build.py; cad6e8467659 es el hash de index.html. */
-var CACHE = 'china27-cad6e8467659';
+   Lo genera build.py; 6360008cb486 es el hash de index.html. */
+var CACHE = 'china27-6360008cb486';
 var BASICO = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'calendario.ics'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BASICO); }).then(function () { return self.skipWaiting(); }));
@@ -13,7 +13,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
   /* fuera de la propia web (GitHub, OpenStreetMap) y el vídeo: directo a la red */
-  if (e.request.method !== 'GET' || u.origin !== location.origin || /\.mp4$/.test(u.pathname)) return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || /\.mp4$/.test(u.pathname) || u.pathname.indexOf('/app/') >= 0) return;
   var clave = e.request.mode === 'navigate' ? 'index.html' : e.request;
   /* primero lo guardado (abre al instante y sin red); por detrás se refresca */
   e.respondWith(caches.open(CACHE).then(function (c) {

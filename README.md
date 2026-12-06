@@ -15,7 +15,10 @@ Publicada con GitHub Pages: `https://alvaroalonsoorigen-eng.github.io/china/`
 - `calendario.ics`: las fechas de compra de billetes y entradas, con alarmas en hora de
   España, para añadir a Calendario.
 - `hero_wall.mp4`: vídeo de portada, aparte para que la página cargue antes.
-- `fuentes/`: todo lo necesario para regenerarla.
+- `app/`: **la app nueva**, en `/china/app/`: pantallas Hoy, Días, Reservas, Plan y Guía,
+  modo taxista para los nombres en chino, reservas cifradas, presupuesto e invitación por
+  enlace. Se guarda entera en el móvil (unos 11 MB) para ir sin conexión.
+- `fuentes/`: todo lo necesario para regenerar las dos (`build.py` y `app/build_app.py`).
 
 ## Regenerar
 

@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 *.pyc
+fuentes/app/_originales/
+fuentes/app/_captura-*
+fuentes/app/_fotos.log

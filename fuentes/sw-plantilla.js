@@ -13,7 +13,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
   /* fuera de la propia web (GitHub, OpenStreetMap) y el vídeo: directo a la red */
-  if (e.request.method !== 'GET' || u.origin !== location.origin || /\.mp4$/.test(u.pathname)) return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || /\.mp4$/.test(u.pathname) || u.pathname.indexOf('/app/') >= 0) return;
   var clave = e.request.mode === 'navigate' ? 'index.html' : e.request;
   /* primero lo guardado (abre al instante y sin red); por detrás se refresca */
   e.respondWith(caches.open(CACHE).then(function (c) {
