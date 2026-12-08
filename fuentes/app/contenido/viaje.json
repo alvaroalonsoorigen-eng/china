@@ -579,6 +579,10 @@
    ],
    "horario": [
     {
+     "hora": "El tren",
+     "que": "<a href=\"https://www.trip.com/trains/china/route/xian-to-chengdu/\" target=\"_blank\" rel=\"noopener\">Tren K385 en Trip.com: horarios, precios y fotos del compartimento</a>. Litera blanda en compartimento de cuatro con puerta. Se compra desde el miércoles 21 de julio, 15 días antes de la salida del jueves 5, en el primer minuto: hay pocas literas blandas."
+    },
+    {
      "hora": "08:08",
      "que": "Llegada a la estación de Chengdú, en el norte, la más cercana a la base de pandas. Maletas a la consigna (行李寄存) y Didi de 20 minutos."
     },
@@ -680,6 +684,10 @@
     }
    ],
    "horario": [
+    {
+     "hora": "El tren",
+     "que": "<a href=\"https://www.trip.com/trains/china/route/chengdu-to-chongqing/\" target=\"_blank\" rel=\"noopener\">Trenes de Chengdú a Chongqing en Trip.com: horarios, precios y fotos de los asientos</a>. Tren de alta velocidad, unos 1 h 40, con muchos al día. Se compra desde el viernes 23 de julio, 15 días antes."
+    },
     {
      "hora": "08:00",
      "que": "Último paseo por Chengdú: templo Wuhou, el de los héroes de los Tres Reinos, y la calle Jinli, con desayuno de dan dan mian."
@@ -861,6 +869,10 @@
    ],
    "horario": [
     {
+     "hora": "El tren",
+     "que": "<a href=\"https://www.trip.com/trains/china/route/chongqing-to-fenghuang-gucheng/\" target=\"_blank\" rel=\"noopener\">Trenes de Chongqing a Fenghuang Gucheng en Trip.com: horarios, precios y fotos de los asientos</a>. Solo tres directos al día: se compra el domingo 25 de julio, 15 días antes, en el primer minuto."
+    },
+    {
      "hora": "08:30",
      "que": "Ciqikou (磁器口), el pueblo antiguo junto al Jialing, antes que los grupos: mahua recién frita en Chen Mahua (陈麻花) y casas de té. Dos horas, no más."
     },
@@ -942,6 +954,10 @@
     }
    ],
    "horario": [
+    {
+     "hora": "El tren",
+     "que": "<a href=\"https://www.trip.com/trains/china/route/fenghuang-gucheng-to-furongzhen/\" target=\"_blank\" rel=\"noopener\">Trenes de Fenghuang Gucheng a Furongzhen en Trip.com: horarios, precios y fotos de los asientos</a>. 34 minutos. Se compra desde el lunes 26 de julio, 15 días antes."
+    },
     {
      "hora": "07:30",
      "que": "Las pasaderas de piedra sin gente, con la niebla subiendo del río: Snow Bridge, pasaderas y Puerta Norte."
@@ -1619,7 +1635,8 @@
    "titulo": "Aeropuerto de Pekín T3 (cola de taxis frente a la puerta 7) a Hotel",
    "detalle": "Taxi oficial o Airport Express. Al salir, hacia las 20:00 (40 a 50 min). Taxi con taxímetro, 120 a 160 yuanes",
    "venta": "Allí mismo",
-   "planb": ""
+   "planb": "",
+   "url": ""
   },
   {
    "id": "r:t1-beijing-west-no-fe",
@@ -1628,7 +1645,8 @@
    "titulo": "Beijing West (北京西站), no Fengtai ni Qinghe a Xi'an (西安站, la central)",
    "detalle": "D19, nocturno con literas. 20:41 a 08:35 (+1) (11 h 54). Litera de primera, compartimento de 4 con puerta",
    "venta": "19 de julio",
-   "planb": "D43 de las 20:29. De día, el G351 de las 07:55 a Xi'an North llega a las 12:05"
+   "planb": "D43 de las 20:29. De día, el G351 de las 07:55 a Xi'an North llega a las 12:05",
+   "url": "https://www.trip.com/trains/china/route/beijing-to-xian/"
   },
   {
    "id": "r:t2-xi-an",
@@ -1637,7 +1655,8 @@
    "titulo": "Xi'an (西安站) a Chengdú (成都站, la del norte)",
    "detalle": "K385, nocturno con literas. 21:03 a 08:08 (+1) (11 h 05). Litera blanda, compartimento de 4 con puerta",
    "venta": "21 de julio",
-   "planb": "Confirmad la hora (alguna fuente da 21:40). De día, el D1921 de las 09:48 de Xi'an North llega a Chengdu East a las 13:32"
+   "planb": "Confirmad la hora (alguna fuente da 21:40). De día, el D1921 de las 09:48 de Xi'an North llega a Chengdu East a las 13:32",
+   "url": "https://www.trip.com/trains/china/route/xian-to-chengdu/"
   },
   {
    "id": "r:t3-chengdu-east",
@@ -1646,7 +1665,8 @@
    "titulo": "Chengdu East (成都东站) a Chongqing North (重庆北站), la céntrica",
    "detalle": "G8685 o similar. Hacia las 09:20 a 11:00 (1 h 41). Segunda clase basta; fila 1 o última para las maletas",
    "venta": "23 de julio",
-   "planb": ""
+   "planb": "",
+   "url": "https://www.trip.com/trains/china/route/chengdu-to-chongqing/"
   },
   {
    "id": "r:t4-chongqing-east-a-2",
@@ -1655,7 +1675,8 @@
    "titulo": "Chongqing East (重庆东站), a 21 km, no North a Fenghuang Gucheng (凤凰古城站)",
    "detalle": "G2321. 12:55 a 16:46 (3 h 51). Primera o segunda clase",
    "venta": "25 de julio, primer minuto (solo tres directos)",
-   "planb": "Transbordo en Huaihua Sur"
+   "planb": "Transbordo en Huaihua Sur",
+   "url": "https://www.trip.com/trains/china/route/chongqing-to-fenghuang-gucheng/"
   },
   {
    "id": "r:t5-fenghuang-gucheng",
@@ -1664,7 +1685,8 @@
    "titulo": "Fenghuang Gucheng (凤凰古城站) a Furongzhen (芙蓉镇站), todo junto",
    "detalle": "G5666. 17:35 a 18:09 (34 min). Segunda clase",
    "venta": "26 de julio",
-   "planb": "Coche con chófer, unos 50 min"
+   "planb": "Coche con chófer, unos 50 min",
+   "url": "https://www.trip.com/trains/china/route/fenghuang-gucheng-to-furongzhen/"
   },
   {
    "id": "r:t6-furong-hotel",
@@ -1673,7 +1695,8 @@
    "titulo": "Furong (hotel) a Zhangjiajie y después la Puerta de la Montaña de Tianmen (天门山山门)",
    "detalle": "Coche con chófer, reservado con el hotel. 09:30 a 11:00 (1 h 30). Unos 36 euros, se paga allí",
    "venta": "Al reservar el hotel o el día de llegada",
-   "planb": ""
+   "planb": "",
+   "url": ""
   },
   {
    "id": "r:t7-zhangjiajie-hehua",
@@ -1682,7 +1705,8 @@
    "titulo": "Zhangjiajie Hehua a Shanghái Pudong",
    "detalle": "HO2200 de Juneyao. 20:20 a 22:25 (2 h 05). Turista",
    "venta": "Cuando salga el horario de verano, hacia finales de marzo",
-   "planb": "En tren: nocturno K1374, unas 20 h hasta Shanghai Songjiang (venta el 29 de julio), o rápido de día G1367 a Hongqiao"
+   "planb": "En tren: nocturno K1374, unas 20 h hasta Shanghai Songjiang (venta el 29 de julio), o rápido de día G1367 a Hongqiao",
+   "url": ""
   },
   {
    "id": "r:t8-century-avenue-o-l",
@@ -1691,7 +1715,8 @@
    "titulo": "Century Avenue o Longyang Road a Aeropuerto de Pudong T2",
    "detalle": "Metro línea 2 o Maglev. Hacia las 20:30 (el Maglev deja de circular hacia las 21:40) (45 min en metro, 8 en Maglev). Sin reserva",
    "venta": "En la estación",
-   "planb": ""
+   "planb": "",
+   "url": ""
   },
   {
    "id": "r:vuelo-vuelta",
@@ -1913,7 +1938,7 @@
    "titulo": "Alojamientos sugeridos",
    "intro": "Trece noches de hotel y dos de tren nocturno. La propuesta principal son los alojamientos del viaje real de octubre de 2026, todos con desayuno; al lado, una alternativa. Notas de Trip.com de noviembre de 2026. Se reservan ya, con cancelación gratuita, y llevad saldo en la tarjeta para los depósitos.",
    "cartas": [],
-   "tabla": "<table><thead><tr><th>Noches</th><th>Ciudad</th><th>Propuesta</th><th class=\"n\">Nota</th><th>Por qué</th><th>Alternativa</th></tr></thead><tbody><tr><td>31 jul a 3 ago (3)</td><td><b>Pekín</b></td><td><a href=\"https://www.trip.com/hotels/beijing-hotel-detail-821303/livefortuna-beijing/\" target=\"_blank\" rel=\"noopener\">Liveforturna Hotel</a> (北京福庭酒店), Yabaolu</td><td class=\"n\">9,6</td><td>Del viaje original. Gimnasio, bufé desde 06:30, depósito 500 ¥</td><td><a href=\"https://www.trip.com/hotels/beijing-hotel-detail-436887/starway-premier-tianan-rega-hotel-beijing/\" target=\"_blank\" rel=\"noopener\">UrCove by Hyatt Forbidden City</a> (9,5), junto a la Ciudad Prohibida<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=431651\" target=\"_blank\" rel=\"noopener\">Hotel Yoo</a> (9,6, 13.577 opiniones)</td></tr><tr><td>3 ago</td><td><b>Tren</b></td><td>D19 Pekín a Xi'an, litera de primera</td><td class=\"n\">·</td><td>Compartimento de 4 con puerta</td><td>D43 de las 20:29</td></tr><tr><td>4 ago (1)</td><td><b>Xi'an</b></td><td><a href=\"https://www.trip.com/hotels/xi-an-hotel-detail-36148464/sende-hotel/\" target=\"_blank\" rel=\"noopener\">Center Hotel Bell Tower</a> (西安钟楼森德酒店)</td><td class=\"n\">9,4</td><td>Del viaje original. A 260 m del Campanario, lavandería gratis</td><td>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=54597222\" target=\"_blank\" rel=\"noopener\">Novotel Xi'an Bell Tower</a> (9,6, 10.243 opiniones)</td></tr><tr><td>5 ago</td><td><b>Tren</b></td><td>K385 Xi'an a Chengdú, litera blanda</td><td class=\"n\">·</td><td>Compartimento de 4 con puerta</td><td>Tren rápido de día, 3 h 44</td></tr><tr><td>6 ago (1)</td><td><b>Chengdú</b></td><td><a href=\"https://www.trip.com/hotels/chengdu-hotel-detail-890007/guilaiqi-boutique-hotel/\" target=\"_blank\" rel=\"noopener\">Guilaiqi Boutique</a> (皈徕栖精品酒店)</td><td class=\"n\">9,5</td><td>Del viaje original. Junto al puente Anshun, lavandería gratis 24 h</td><td><a href=\"https://www.trip.com/hotels/chengdu-hotel-detail-2036397/the-temple-house/\" target=\"_blank\" rel=\"noopener\">The Temple House</a> (9,6), lujo en Taikoo Li<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=481150\" target=\"_blank\" rel=\"noopener\">Anyee Xinliang Grand Hotel</a> (9,3, 13.622 opiniones)</td></tr><tr><td>7 y 8 ago (2)</td><td><b>Chongqing</b></td><td><a href=\"https://www.trip.com/hotels/chongqing-hotel-detail-127526279/hongyadong-holiday-riverside-hotel/\" target=\"_blank\" rel=\"noopener\">Hongyadong Holiday Riverside</a> (Cangbai Lu 73)</td><td class=\"n\">·</td><td>Del viaje original. A minutos de Hongyadong, gimnasio y lavandería gratis</td><td><a href=\"https://www.trip.com/hotels/chongqing-hotel-detail-61905308/intercontinental-hotels-chongqing-raffles-city-by-ihg/\" target=\"_blank\" rel=\"noopener\">InterContinental Raffles City</a> (9,6)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=6424389\" target=\"_blank\" rel=\"noopener\">Lavande Hotel Jiefangbei</a> (9,6, 14.752 opiniones)</td></tr><tr><td>9 ago (1)</td><td><b>Fenghuang</b></td><td><a href=\"https://www.trip.com/hotels/fenghuang-hotel-detail-113977533/phoenix-dayin-qianfu-homestay/\" target=\"_blank\" rel=\"noopener\">Secluded Qian Mansion</a> (凤凰大隐千府民宿)</td><td class=\"n\">·</td><td>Del viaje original. A 84 m del Snow Bridge, recogida gratis en la estación</td><td><a href=\"https://www.trip.com/hotels/fenghuang-hotel-detail-603249/phoenix-city-boutique-hotel/\" target=\"_blank\" rel=\"noopener\">Phoenix City Boutique</a> (9,5)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=118334929\" target=\"_blank\" rel=\"noopener\">Phoenix Molan Zen Riverview Hotel</a> (9,7, 4.057 opiniones)</td></tr><tr><td>10 ago (1)</td><td><b>Furong</b></td><td><a href=\"https://www.trip.com/hotels/yongshun-hotel-detail-5265564/wangcun-caotang-inn/\" target=\"_blank\" rel=\"noopener\">Wangcun Caotang Inn</a> (王村草堂客栈)</td><td class=\"n\">9,2</td><td>Del viaje original. Sobre la cascada; el coche a Zhangjiajie se reserva aquí</td><td><a href=\"https://www.trip.com/hotels/guzhang-hotel-detail-89860436/furong-town-waterfall-view-inn/\" target=\"_blank\" rel=\"noopener\">Furong Town Waterfall View Inn</a> (9,7)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=52814326\" target=\"_blank\" rel=\"noopener\">Xuanyuan Viewing Courtyard</a> (9,8, 3.243 opiniones)</td></tr><tr><td>11 y 12 ago (2)</td><td><b>Wulingyuan</b></td><td><a href=\"https://www.trip.com/hotels/zhangjiajie-hotel-detail-1204339/tian-chong-yun-hai-du-jia-jiu-dian/\" target=\"_blank\" rel=\"noopener\">Tianchong Yunhai Resort</a> (天崇云海度假酒店)</td><td class=\"n\">9,5</td><td>Del viaje original. A 10 min a pie de la puerta Este, bufé desde 06:30</td><td><a href=\"https://www.trip.com/hotels/zhangjiajie-hotel-detail-39080925/manyuan-resort-hotel/\" target=\"_blank\" rel=\"noopener\">Manyuan Resort</a> (9,7)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=97132394\" target=\"_blank\" rel=\"noopener\">Lanting Elegant Hotel</a> (9,7, 5.582 opiniones)</td></tr><tr><td>13 y 14 ago (2)</td><td><b>Shanghái</b></td><td><a href=\"https://www.trip.com/hotels/shanghai-hotel-detail-431900/meta-tree-hotel-people-s-square-city-center-in-shanghai/\" target=\"_blank\" rel=\"noopener\">Meta Tree Hotel</a> (美利居酒店)</td><td class=\"n\">9,5</td><td>Del viaje original. Plaza del Pueblo, os lavan la ropa gratis</td><td><a href=\"https://www.trip.com/hotels/shanghai-hotel-detail-346395/waldorf-astoria-shanghai-on-the-bund/\" target=\"_blank\" rel=\"noopener\">Waldorf Astoria on the Bund</a> (9,3)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=75329189\" target=\"_blank\" rel=\"noopener\">The Bund Puyan Hotel</a> (9,4, 16.532 opiniones)</td></tr></tbody></table>"
+   "tabla": "<table><thead><tr><th>Noches</th><th>Ciudad</th><th>Propuesta</th><th class=\"n\">Nota</th><th>Por qué</th><th>Alternativa</th></tr></thead><tbody><tr><td>31 jul a 3 ago (3)</td><td><b>Pekín</b></td><td><a href=\"https://www.trip.com/hotels/beijing-hotel-detail-821303/livefortuna-beijing/\" target=\"_blank\" rel=\"noopener\">Liveforturna Hotel</a> (北京福庭酒店), Yabaolu</td><td class=\"n\">9,6</td><td>Del viaje original. Gimnasio, bufé desde 06:30, depósito 500 ¥</td><td><a href=\"https://www.trip.com/hotels/beijing-hotel-detail-436887/starway-premier-tianan-rega-hotel-beijing/\" target=\"_blank\" rel=\"noopener\">UrCove by Hyatt Forbidden City</a> (9,5), junto a la Ciudad Prohibida<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=431651\" target=\"_blank\" rel=\"noopener\">Hotel Yoo</a> (9,6, 13.577 opiniones)</td></tr><tr><td>3 ago</td><td><b>Tren</b></td><td><a href=\"https://www.trip.com/trains/china/route/beijing-to-xian/\" target=\"_blank\" rel=\"noopener\">D19 Pekín a Xi'an</a>, litera de primera</td><td class=\"n\">·</td><td>Compartimento de 4 con puerta</td><td>D43 de las 20:29</td></tr><tr><td>4 ago (1)</td><td><b>Xi'an</b></td><td><a href=\"https://www.trip.com/hotels/xi-an-hotel-detail-36148464/sende-hotel/\" target=\"_blank\" rel=\"noopener\">Center Hotel Bell Tower</a> (西安钟楼森德酒店)</td><td class=\"n\">9,4</td><td>Del viaje original. A 260 m del Campanario, lavandería gratis</td><td>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=54597222\" target=\"_blank\" rel=\"noopener\">Novotel Xi'an Bell Tower</a> (9,6, 10.243 opiniones)</td></tr><tr><td>5 ago</td><td><b>Tren</b></td><td><a href=\"https://www.trip.com/trains/china/route/xian-to-chengdu/\" target=\"_blank\" rel=\"noopener\">K385 Xi'an a Chengdú</a>, litera blanda</td><td class=\"n\">·</td><td>Compartimento de 4 con puerta</td><td>Tren rápido de día, 3 h 44</td></tr><tr><td>6 ago (1)</td><td><b>Chengdú</b></td><td><a href=\"https://www.trip.com/hotels/chengdu-hotel-detail-890007/guilaiqi-boutique-hotel/\" target=\"_blank\" rel=\"noopener\">Guilaiqi Boutique</a> (皈徕栖精品酒店)</td><td class=\"n\">9,5</td><td>Del viaje original. Junto al puente Anshun, lavandería gratis 24 h</td><td><a href=\"https://www.trip.com/hotels/chengdu-hotel-detail-2036397/the-temple-house/\" target=\"_blank\" rel=\"noopener\">The Temple House</a> (9,6), lujo en Taikoo Li<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=481150\" target=\"_blank\" rel=\"noopener\">Anyee Xinliang Grand Hotel</a> (9,3, 13.622 opiniones)</td></tr><tr><td>7 y 8 ago (2)</td><td><b>Chongqing</b></td><td><a href=\"https://www.trip.com/hotels/chongqing-hotel-detail-127526279/hongyadong-holiday-riverside-hotel/\" target=\"_blank\" rel=\"noopener\">Hongyadong Holiday Riverside</a> (Cangbai Lu 73)</td><td class=\"n\">·</td><td>Del viaje original. A minutos de Hongyadong, gimnasio y lavandería gratis</td><td><a href=\"https://www.trip.com/hotels/chongqing-hotel-detail-61905308/intercontinental-hotels-chongqing-raffles-city-by-ihg/\" target=\"_blank\" rel=\"noopener\">InterContinental Raffles City</a> (9,6)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=6424389\" target=\"_blank\" rel=\"noopener\">Lavande Hotel Jiefangbei</a> (9,6, 14.752 opiniones)</td></tr><tr><td>9 ago (1)</td><td><b>Fenghuang</b></td><td><a href=\"https://www.trip.com/hotels/fenghuang-hotel-detail-113977533/phoenix-dayin-qianfu-homestay/\" target=\"_blank\" rel=\"noopener\">Secluded Qian Mansion</a> (凤凰大隐千府民宿)</td><td class=\"n\">·</td><td>Del viaje original. A 84 m del Snow Bridge, recogida gratis en la estación</td><td><a href=\"https://www.trip.com/hotels/fenghuang-hotel-detail-603249/phoenix-city-boutique-hotel/\" target=\"_blank\" rel=\"noopener\">Phoenix City Boutique</a> (9,5)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=118334929\" target=\"_blank\" rel=\"noopener\">Phoenix Molan Zen Riverview Hotel</a> (9,7, 4.057 opiniones)</td></tr><tr><td>10 ago (1)</td><td><b>Furong</b></td><td><a href=\"https://www.trip.com/hotels/yongshun-hotel-detail-5265564/wangcun-caotang-inn/\" target=\"_blank\" rel=\"noopener\">Wangcun Caotang Inn</a> (王村草堂客栈)</td><td class=\"n\">9,2</td><td>Del viaje original. Sobre la cascada; el coche a Zhangjiajie se reserva aquí</td><td><a href=\"https://www.trip.com/hotels/guzhang-hotel-detail-89860436/furong-town-waterfall-view-inn/\" target=\"_blank\" rel=\"noopener\">Furong Town Waterfall View Inn</a> (9,7)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=52814326\" target=\"_blank\" rel=\"noopener\">Xuanyuan Viewing Courtyard</a> (9,8, 3.243 opiniones)</td></tr><tr><td>11 y 12 ago (2)</td><td><b>Wulingyuan</b></td><td><a href=\"https://www.trip.com/hotels/zhangjiajie-hotel-detail-1204339/tian-chong-yun-hai-du-jia-jiu-dian/\" target=\"_blank\" rel=\"noopener\">Tianchong Yunhai Resort</a> (天崇云海度假酒店)</td><td class=\"n\">9,5</td><td>Del viaje original. A 10 min a pie de la puerta Este, bufé desde 06:30</td><td><a href=\"https://www.trip.com/hotels/zhangjiajie-hotel-detail-39080925/manyuan-resort-hotel/\" target=\"_blank\" rel=\"noopener\">Manyuan Resort</a> (9,7)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=97132394\" target=\"_blank\" rel=\"noopener\">Lanting Elegant Hotel</a> (9,7, 5.582 opiniones)</td></tr><tr><td>13 y 14 ago (2)</td><td><b>Shanghái</b></td><td><a href=\"https://www.trip.com/hotels/shanghai-hotel-detail-431900/meta-tree-hotel-people-s-square-city-center-in-shanghai/\" target=\"_blank\" rel=\"noopener\">Meta Tree Hotel</a> (美利居酒店)</td><td class=\"n\">9,5</td><td>Del viaje original. Plaza del Pueblo, os lavan la ropa gratis</td><td><a href=\"https://www.trip.com/hotels/shanghai-hotel-detail-346395/waldorf-astoria-shanghai-on-the-bund/\" target=\"_blank\" rel=\"noopener\">Waldorf Astoria on the Bund</a> (9,3)<br>Más valorado: <a href=\"https://www.trip.com/hotels/detail/?hotelId=75329189\" target=\"_blank\" rel=\"noopener\">The Bund Puyan Hotel</a> (9,4, 16.532 opiniones)</td></tr></tbody></table>"
   }
  ],
  "sitios": [

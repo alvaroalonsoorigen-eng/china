@@ -467,6 +467,7 @@ function hojaReserva(id) {
   var p = $('#sheet .pan');
   p.innerHTML = '<div class="eyebrow">' + esc(TIPOS[r.tipo] || '') + ' · ' + fCorta(r.fecha) + '</div><h3 style="margin:4px 0 8px">' + esc(plano(r.titulo)) + '</h3><div class="sm" id="hdet">' + r.detalle + '</div>' +
     (r.planb ? '<p class="sm" style="margin-top:6px"><b>Plan B:</b> ' + esc(r.planb) + '</p>' : '') +
+    (/^https:\/\/www\.trip\.com\//.test(r.url || '') ? '<p style="margin-top:10px"><a class="btn sm" target="_blank" rel="noopener" href="' + esc(r.url) + '">Horarios, precios y fotos en Trip.com</a></p>' : '') +
     (nombreZh ? '<p style="margin-top:10px" class="row"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://maps.apple.com/?q=' + encodeURIComponent(nombreZh) + '">Abrir en Mapas</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=' + encodeURIComponent(nombreZh) + '">Abrir en Amap</a></p>' : '') +
     '<label class="f" for="rEst">Estado</label><select id="rEst"><option value="pendiente">Por comprar</option><option value="comprado">Comprado</option><option value="no">No hace falta</option></select>' +
     '<label class="f" for="rLoc">Localizador o número de pedido</label><input type="text" id="rLoc" autocomplete="off">' +

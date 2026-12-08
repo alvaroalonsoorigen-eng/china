@@ -54,7 +54,7 @@ const fechaTxt = t => { const m = String(t).match(/(\d+) (jul|ago)/); return m ?
 const reservas = [
   { id: "r:vuelo-ida", tipo: "vuelo", fecha: "2027-07-31", titulo: "Madrid a Pekín", detalle: "Air China, directo. MAD T1 01:50 a PEK T3 18:50", estado: "hecho" },
   ...S.trenes.map((T, k) => ({ id: "r:t" + k + "-" + slug(T.de).slice(0, 18), tipo: T.modo === "avion" ? "vuelo" : (T.modo === "tren" ? "tren" : "traslado"),
-    fecha: fechaTxt(T.d), titulo: T.de + " a " + T.a, detalle: T.tren + ". " + T.hora + " (" + T.dur + "). " + T.plaza, venta: T.venta, planb: T.alt || "" })),
+    fecha: fechaTxt(T.d), titulo: T.de + " a " + T.a, detalle: T.tren + ". " + T.hora + " (" + T.dur + "). " + T.plaza, venta: T.venta, planb: T.alt || "", url: T.url || "" })),
   { id: "r:vuelo-vuelta", tipo: "vuelo", fecha: "2027-08-16", titulo: "Shanghái Pudong a Barcelona", detalle: "Air China. PVG T2 00:40 del lunes 16 a BCN T1 07:55", estado: "hecho" }
 ];
 let prev = null;

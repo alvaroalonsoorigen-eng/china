@@ -658,6 +658,99 @@ html.mapafs,html.mapafs body{overflow:hidden}
   .check strong{font-size:.98rem}
   .check p{font-size:.86rem}
 }
+
+/* ---------- ordenador: menú arriba y una pantalla por sección ----------
+   Solo con la clase landing en body, que pone el script a partir de 1000 px.
+   En el móvil todo sigue igual: una página larga con la barra de abajo. */
+.tnmarca,.topnav,.tnapp,.subtabs,.diasel,.diapager{display:none}
+body.landing .seasonbar{background:rgba(255,255,255,.94)}
+body.landing .seasonbar .in{max-width:1340px;padding:0 24px;gap:18px;flex-wrap:nowrap;min-height:62px}
+body.landing .seasonbar .now{display:none}
+body.landing .tnmarca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap}
+body.landing .tnmarca i{width:26px;height:26px;border-radius:8px;background:var(--grad);flex:none}
+body.landing .tnmarca b{font-size:1rem;letter-spacing:-.01em}
+body.landing .tnmarca small{font-size:.76rem;color:var(--mute);font-weight:600}
+body.landing .topnav{display:flex;align-items:stretch;gap:2px;flex:1;justify-content:center;align-self:stretch}
+body.landing .topnav a{position:relative;display:flex;align-items:center;gap:6px;padding:0 11px;font-size:.88rem;font-weight:650;
+  color:var(--ink2);text-decoration:none;white-space:nowrap;transition:color .15s ease}
+body.landing .topnav a:hover{color:var(--ink)}
+body.landing .topnav a[aria-current="page"]{color:var(--brand)}
+body.landing .topnav a[aria-current="page"]::after{content:"";position:absolute;left:11px;right:11px;bottom:-1px;height:3px;
+  border-radius:3px 3px 0 0;background:var(--brand)}
+body.landing .topnav .badge-n{position:static;min-width:19px;height:19px;font-size:.68rem;line-height:19px;padding:0 5px}
+body.landing .tnapp{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:1.5px solid var(--brand);
+  color:var(--brand);font-size:.84rem;font-weight:700;text-decoration:none;white-space:nowrap}
+body.landing .tnapp:hover{background:var(--brand);color:#fff}
+
+body.landing [data-landing]:not(.act){display:none!important}
+body.landing section{border-top:0;padding:46px 0 70px}
+body.landing section+section{padding-top:10px}
+body.landing .hero{min-height:min(54vh,520px)}
+body.landing .hero .inner{max-width:1340px;padding-bottom:40px}
+body.landing footer{border-top:1px solid var(--line)}
+
+/* inicio: dos columnas */
+body.landing #inicio.panel{padding:30px 0 60px}
+body.landing #inicio .wrap{max-width:1340px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px 22px;align-items:start}
+body.landing #inicio .appnueva{grid-column:1 / -1;margin-bottom:0!important}
+body.landing #inicio .prox{grid-column:1}
+body.landing #inicio .rutacard{grid-column:1;margin-top:0}
+body.landing #inicio .atajos{grid-column:2;grid-row:2 / span 2;margin-top:0;grid-template-columns:1fr 1fr}
+body.landing #inicio .atajos a{padding:20px 20px 22px}
+body.landing #inicio .atajos b{font-size:1.1rem}
+
+/* pestañas dentro de una pantalla */
+body.landing .subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px;position:sticky;top:calc(var(--barH,62px) + 10px);z-index:50;
+  padding:6px;background:rgba(249,247,244,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;
+  border:1px solid var(--line);width:max-content;max-width:100%}
+body.landing .subtabs button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font:inherit;font-size:.86rem;
+  font-weight:650;color:var(--ink2);cursor:pointer;transition:background .15s ease,color .15s ease}
+body.landing .subtabs button:hover{background:#EFEAE2;color:var(--ink)}
+body.landing .subtabs button[aria-selected="true"]{background:var(--brand);color:#fff}
+body.landing .sub:not(.act){display:none!important}
+body.landing .sub>.narrow[style],body.landing .sub>.xh{margin-top:0!important}
+body.landing .place{border-top:0;padding-top:4px}
+body.landing .place .pgrid{grid-template-columns:repeat(4,1fr)}
+
+/* día a día: un día cada vez, con el mapa al lado */
+body.landing #rutas .wrap>.narrow.stack,body.landing #chips,body.landing #routebox>.lede,
+body.landing #routebox>.tags,body.landing #routebox>.vistazo{display:none}
+body.landing #rutas{padding-top:30px}
+body.landing .diasel{display:flex;flex-wrap:wrap;gap:10px 18px;margin:20px 0 18px;padding:14px 16px;background:#fff;
+  border:1px solid var(--line);border-radius:16px}
+body.landing .diasel .dg{display:flex;flex-direction:column;gap:6px}
+body.landing .diasel .dgc{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--mute)}
+body.landing .diasel .dgb{display:flex;gap:4px}
+body.landing .diasel button{width:46px;padding:5px 0 6px;border-radius:11px;border:1px solid var(--line);background:var(--paper);
+  font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1;color:var(--ink);
+  transition:background .15s ease,border-color .15s ease,transform .15s ease}
+body.landing .diasel button small{font-size:.66rem;color:var(--mute);font-weight:650}
+body.landing .diasel button b{font-size:1.02rem}
+body.landing .diasel button:hover{border-color:var(--rc,var(--brand));transform:translateY(-1px)}
+body.landing .diasel button[aria-current="true"]{background:var(--rc,var(--brand));border-color:var(--rc,var(--brand));color:#fff}
+body.landing .diasel button[aria-current="true"] small{color:rgba(255,255,255,.85)}
+body.landing #routebox .day{display:none}
+body.landing #routebox .day.vis{display:grid;grid-template-columns:1fr;gap:14px;margin:0;padding:0 0 22px!important;
+  background:#fff;border:1px solid var(--line)!important;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+body.landing #routebox .day.vis>figure{order:-1;margin:0;border-radius:0;box-shadow:none;transform:none}
+body.landing #routebox .day.vis>figure img{border-radius:0;aspect-ratio:21/9}
+body.landing #routebox .day.vis>figure figcaption{padding:6px 22px 0}
+body.landing #routebox .day.vis .dthumbs{padding:8px 22px 0}
+body.landing #routebox .day.vis>.daynum{padding:0 22px;display:flex;align-items:baseline;gap:10px;font-size:.78rem}
+body.landing #routebox .day.vis>.daynum b{font-size:1.3rem}
+body.landing #routebox .day.vis>div:not(.daynum){padding:0 22px}
+body.landing #routebox .day.vis p{max-width:none}
+body.landing .diapager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+body.landing .diapager button{display:flex;flex-direction:column;gap:2px;text-align:left;padding:14px 18px;border-radius:14px;
+  border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+body.landing .diapager button.sig{text-align:right;align-items:flex-end}
+body.landing .diapager button:hover:not(:disabled){border-color:var(--rc,var(--brand));transform:translateY(-1px)}
+body.landing .diapager button:disabled{visibility:hidden}
+body.landing .diapager small{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--rc,var(--brand))}
+body.landing .diapager span{font-size:.92rem;font-weight:650;line-height:1.3}
+.trc a.trlink{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:700;color:var(--brand)}
+@media print{body.landing [data-landing],body.landing .sub,body.landing #routebox .day{display:block!important}
+  body.landing .subtabs,body.landing .diasel,body.landing .diapager,.topnav,.tnapp,.tnmarca{display:none!important}}
 </style>
 </head>
 <body>
@@ -669,10 +762,22 @@ html.mapafs,html.mapafs body{overflow:hidden}
       <button id="bt-ago" aria-pressed="true">AGOSTO</button>
     </div>
     <div class="now" id="seasonNow"></div>
+    <a class="tnmarca" href="#inicio" aria-label="Ir al inicio"><i></i><b>China 2027</b><small>31 jul a 16 ago</small></a>
+    <nav class="topnav" id="topnav" aria-label="Secciones de la guía">
+      <a href="#inicio" data-l="inicio">Inicio</a>
+      <a href="#viaje" data-l="viaje">El viaje</a>
+      <a href="#rutas" data-l="rutas">Día a día</a>
+      <a href="#hoteles" data-l="hoteles">Hoteles y avisos</a>
+      <a href="#trenes" data-l="trenes">Trenes</a>
+      <a href="#sitios" data-l="sitios">Sitios</a>
+      <a href="#videos" data-l="videos">Vídeos</a>
+      <a href="#plan" data-l="plan">Plan<em class="badge-n" id="badgePend2" hidden></em></a>
+    </nav>
+    <a class="tnapp" href="app/">Abrir la app</a>
   </div>
 </div>
 
-<header class="hero" id="top">
+<header class="hero" id="top" data-landing="inicio">
   <img id="heroImg" alt="">
   <video class="herovid" autoplay muted loop playsinline preload="none"
          src="hero_wall.mp4" aria-hidden="true" tabindex="-1"></video>
@@ -684,22 +789,23 @@ html.mapafs,html.mapafs body{overflow:hidden}
   </div>
 </header>
 
-<section id="inicio" class="panel">
+<section id="inicio" class="panel" data-landing="inicio">
   <div class="wrap">
     <a href="app/" class="appnueva" style="display:flex;gap:12px;align-items:center;margin-bottom:16px;padding:14px 16px;border-radius:14px;background:#fff;border:2px solid var(--brand);text-decoration:none;color:var(--ink)"><b style="color:var(--brand)">Nueva</b><span>Probad la app nueva: pantalla Hoy, reservas con localizador, modo taxista y todo sin conexión</span></a>
     <div class="prox" id="prox"></div>
     <div class="rutacard rv"><div class="rclabel">La ruta</div><div class="rutaChips" id="rutaChips"></div></div>
     <div class="atajos rv" id="atajos">
       <a href="#rutas"><b>Día a día</b><span>Horarios, hoteles, spas y fotos de cada día</span></a>
+      <a href="#hoteles"><b>Hoteles y avisos</b><span>Dónde dormís, alternativas, spas y mercados</span></a>
       <a href="#trenes"><b>Trenes</b><span>Todos los trayectos y cuándo se compran</span></a>
       <a href="#sitios"><b>Sitios</b><span>Qué se ve en cada parada</span></a>
       <a href="#videos"><b>Vídeos</b><span>Consejos de vídeos por ciudad</span></a>
-      <a href="#plan" class="wide"><b>Plan y por hacer</b><span>Billetes, entradas, apps, dinero y vuestra lista</span><em class="badge-n" id="badgePend" hidden></em></a>
+      <a href="#plan"><b>Plan y por hacer</b><span>Billetes, entradas, apps, dinero y vuestra lista</span><em class="badge-n" id="badgePend" hidden></em></a>
     </div>
   </div>
 </section>
 
-<section>
+<section id="viaje" data-landing="viaje">
   <div class="wrap">
     <div class="narrow stack">
       <h2 id="condTitle"></h2>
@@ -710,7 +816,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
   </div>
 </section>
 
-<section>
+<section id="vuelos" data-landing="viaje">
   <div class="wrap">
     <div class="narrow stack">
       <h2 id="winTitle"></h2>
@@ -722,12 +828,12 @@ html.mapafs,html.mapafs body{overflow:hidden}
   </div>
 </section>
 
-<section id="rutas">
+<section id="rutas" data-landing="rutas">
   <div class="wrap wide">
     <div class="narrow stack">
       <h2>Las rutas</h2>
       <p class="lede">La ruta del viaje: de Pekín a Shanghái en quince días, con tiempo de verdad para Pekín, Xi'an, Chongqing y Shanghái, dos trenes nocturnos que regalan días enteros y un spa de 24 horas señalado en cada ciudad.</p>
-      <p>Nace de un viaje real de 22 noches por estos mismos destinos, planificado tramo a tramo contra la venta real de billetes. Cada día lleva su horario, dónde dormís y, al cambiar de ciudad, cómo se llega. Al final de la ruta están los avisos heredados, los alojamientos y el calendario de compra de billetes y entradas.</p>
+      <p>Nace de un viaje real de 22 noches por estos mismos destinos, planificado tramo a tramo contra la venta real de billetes. Cada día lleva su horario, dónde dormís y, al cambiar de ciudad, cómo se llega. Los alojamientos, los spas, los mercados y los avisos heredados están en «Hoteles y avisos», y el calendario de compra de billetes y entradas, en «Plan».</p>
     </div>
     <div class="chips rv" id="chips" style="margin-top:32px"></div>
     <div class="routegrid">
@@ -766,7 +872,17 @@ html.mapafs,html.mapafs body{overflow:hidden}
   </div>
 </section>
 
-<section id="sec-mayo-vs-ago" style="display:none">
+<section id="hoteles" data-landing="hoteles">
+  <div class="wrap">
+    <div class="narrow stack">
+      <h2>Hoteles y avisos</h2>
+      <p class="lede">Dónde dormís cada noche, con la alternativa más valorada de cada zona en Trip.com, los spas de 24 horas, los mercados de réplicas y lo que el viaje original aprendió a base de errores.</p>
+    </div>
+    <div id="extrasbox" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section id="sec-mayo-vs-ago" style="display:none" data-landing="viaje">
   <div class="wrap">
     <div class="narrow stack">
       <h2>Mayo contra agosto</h2>
@@ -794,7 +910,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
   </div>
 </section>
 
-<section id="trenes">
+<section id="trenes" data-landing="trenes">
   <div class="wrap">
     <div class="narrow stack">
       <h2>Los trenes del viaje</h2>
@@ -806,7 +922,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
   </div>
 </section>
 
-<section id="sitios">
+<section id="sitios" data-landing="sitios">
   <div class="wrap">
     <div class="narrow stack">
       <h2>Qué se ve exactamente</h2>
@@ -817,7 +933,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
   </div>
 </section>
 
-<section id="videos">
+<section id="videos" data-landing="videos">
   <div class="wrap">
     <div class="narrow stack">
       <h2>Consejos de vídeos</h2>
@@ -834,8 +950,9 @@ html.mapafs,html.mapafs body{overflow:hidden}
   </div>
 </section>
 
-<section id="plan">
+<section id="plan" data-landing="plan">
   <div class="wrap">
+    <div class="sub" data-t="Calendario de compra">
     <div class="narrow stack">
       <h2>Lo que hay que hacer y cuándo</h2>
       <p class="lede">Varios de estos puntos tienen fecha límite real. El de los trenes es el que
@@ -844,11 +961,17 @@ html.mapafs,html.mapafs body{overflow:hidden}
     </div>
     <ul class="check rv" id="checklist" style="margin-top:32px"></ul>
 
+    </div>
+
+    <div class="sub" data-t="Vuestra lista">
     <div class="narrow stack" style="margin-top:56px"><h2>Vuestra lista</h2>
       <p class="lede">Lo que se os ocurra y no esté arriba. Se guarda en GitHub y lo veis los dos.</p></div>
     <form class="pform rv" id="pform"><input id="ptexto" placeholder="Añadir algo por hacer" required><button type="submit" class="btn">Añadir</button></form>
     <ul class="check plist rv" id="plist"></ul>
 
+    </div>
+
+    <div class="sub" data-t="Apps y dinero">
     <div class="narrow stack" style="margin-top:56px"><h2>Antes de volar: apps y dinero</h2>
       <p class="lede">Todo esto se configura desde España: dentro de China no se puede contratar una VPN ni descargar muchas apps.</p></div>
     <div class="grid g2 rv" style="margin-top:28px">
@@ -860,6 +983,9 @@ html.mapafs,html.mapafs body{overflow:hidden}
       <div class="card"><div class="eyebrow">Hoteles</div><h3 style="margin:8px 0 6px">Depósitos y desayunos</h3><p>Algunos hoteles piden un depósito al llegar (500 yuanes en Pekín, 200 en Chengdú): con Alipay o en efectivo os lo devuelven al momento; con tarjeta queda retenido días. Los días de madrugón, pedid la noche antes el desayuno para llevar: 打包早餐 (da bao zao can).</p></div>
     </div>
 
+    </div>
+
+    <div class="sub" data-t="Jetlag">
     <div class="narrow stack" style="margin-top:56px"><h2>Plan antijetlag</h2>
       <p class="lede">China va 6 horas por delante de España en agosto. La ida es la dura.</p></div>
     <ul class="check rv" style="margin-top:24px">
@@ -870,6 +996,9 @@ html.mapafs,html.mapafs body{overflow:hidden}
       <li><span class="when">La vuelta</span><div><strong>Dormir en el avión y luz de tarde</strong><p>Aterrizáis el lunes 16 a las 07:55: a la calle por la tarde y a la cama no antes de las 23:00.</p></div></li>
     </ul>
 
+    </div>
+
+    <div class="sub" data-t="Guardar para los dos">
     <div class="sync rv" id="sync">
       <div class="syncst"><i id="syncDot"></i><span id="syncTxt">Comprobando…</span></div>
       <details><summary>Guardar los checks para los dos (configurar una vez en cada móvil)</summary>
@@ -883,6 +1012,7 @@ html.mapafs,html.mapafs body{overflow:hidden}
         <p class="sm mute">Sin clave, la guía funciona igual y los checks se guardan solo en este móvil hasta que la pongáis.</p>
       </details>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1046,6 +1176,7 @@ function pintaMapa(clave){
       if(arrastrado)return;
       if(mapaFS)saleFS();
       var d=diaDeNodo(M,n.id);
+      if(d&&document.body.classList.contains('landing')&&window.irDia){irDia(d);return}
       var e=d?document.getElementById('dia'+d):null;
       if(!e)return;
       forzado=d; forzadoHasta=Date.now()+1100;   // mientras baja, manda el día pulsado
@@ -1292,7 +1423,7 @@ mqEstrecho.addEventListener('change',function(){
   alScroll();
 });
 function vh(){return window.innerHeight||document.documentElement.clientHeight||800}
-var pendiente=false;
+var pendiente=false, diaSel=1;
 function sincroniza(){
   pendiente=false;
   /* la línea de lectura va justo debajo del mapa fijo, no en medio de la pantalla:
@@ -1308,6 +1439,10 @@ function sincroniza(){
     act=forzado;
     var df=document.getElementById('dia'+forzado);
     titulo=df?(df.getAttribute('data-t')||''):titulo;
+  }
+  if(document.body.classList.contains('landing')){
+    act=diaSel; var dsel=document.getElementById('dia'+act);
+    titulo=dsel?(dsel.getAttribute('data-t')||''):'';
   }
   dias.forEach(function(d,i){d.classList.toggle('on',i+1===act)});
   marcaMapa(act,titulo);
@@ -1407,6 +1542,16 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') closeDropdown();
 });
 
+function etiquetaExtra(t){
+  t=t.toLowerCase();
+  if(/alojamiento/.test(t))return 'Alojamientos';
+  if(/aprendido/.test(t))return 'Avisos aprendidos';
+  if(/pueblos/.test(t))return 'Pueblos con entrada';
+  if(/spa/.test(t))return 'Spas de 24 horas';
+  if(/mercado/.test(t))return 'Mercados';
+  return t.charAt(0).toUpperCase()+t.slice(1);
+}
+function pesoExtra(g){var o=['Alojamientos','Avisos aprendidos','Pueblos con entrada','Spas de 24 horas','Mercados'],k=o.indexOf(g.getAttribute('data-t'));return k<0?99:k}
 function showRoute(id){
   current = id;
   var isMain = (id === mainRoute.id);
@@ -1545,7 +1690,35 @@ function showRoute(id){
       d.appendChild(sm); while(c.firstChild)d.appendChild(c.firstChild);
       c.parentNode.replaceChild(d,c);
     });
-    box.appendChild(ex);}
+    /* cada bloque (titular y lo que cuelga de él) va en su pestaña; alojamientos primero */
+    var grupos=[], g=null;
+    [].slice.call(ex.childNodes).forEach(function(n){
+      if(n.nodeType===1&&n.matches('h3.xh')){g=el('div','sub');g.setAttribute('data-t',etiquetaExtra(n.textContent));grupos.push(g)}
+      if(g)g.appendChild(n);
+    });
+    if(grupos.length){
+      ex.innerHTML='';
+      grupos.sort(function(a,b){return pesoExtra(a)-pesoExtra(b)}).forEach(function(x){ex.appendChild(x)});
+    }
+    var xb=document.getElementById('extrasbox');
+    if(xb){xb.innerHTML='';xb.appendChild(ex);if(window.pestanas)pestanas(ex)}else box.appendChild(ex);}
+  /* selector de días y paso de día: solo se ven en el ordenador, donde se lee un día cada vez */
+  var sel=el('div','diasel'), grupoSel=null, cSel=null;
+  S.days.forEach(function(D,i){
+    var c=D.c||'';
+    if(!grupoSel||c!==cSel){grupoSel=el('div','dg');grupoSel.appendChild(el('span','dgc',c||'Viaje'));grupoSel.appendChild(el('div','dgb'));sel.appendChild(grupoSel);cSel=c}
+    var p=String(D.d).split(' '), b=el('button',null,'<small>'+p[0]+'</small><b>'+(p[1]||'')+'</b>');
+    b.type='button'; b.setAttribute('data-n',i+1); b.title='Día '+(i+1)+': '+D.t;
+    b.onclick=function(){if(window.irDia)irDia(i+1)};
+    grupoSel.lastChild.appendChild(b);
+  });
+  list.parentNode.insertBefore(sel,list);
+  var pg=el('div','diapager');
+  pg.innerHTML='<button type="button" class="ant"></button><button type="button" class="sig"></button>';
+  pg.firstChild.onclick=function(){if(window.irDia)irDia(diaSel-1,true)};
+  pg.lastChild.onclick=function(){if(window.irDia)irDia(diaSel+1,true)};
+  box.appendChild(pg);
+  if(window.irDia)irDia(diaSel);
   manual=false;
   requestAnimationFrame(sincroniza);
 }
@@ -1555,7 +1728,7 @@ var pl=$('#places');
 PLACES.forEach(function(P){
   // solo los sitios de las rutas visibles
   if(!P.r.some(function(id){return ROUTES.some(function(r){return r.id===id})}))return;
-  var s=el('div','place');
+  var s=el('div','place sub'); s.setAttribute('data-t',P.t);
   s.appendChild(el('h3',null,P.t));
   s.appendChild(el('p','sm mute',P.s)).style.marginTop='2px';
   s.appendChild(el('p',null,P.x)).style.marginTop='12px';
@@ -1781,6 +1954,7 @@ setSeason('ago');
     caja.innerHTML=html;
     var pend=items.length+(e.pendientes||[]).length, b=document.getElementById('badgePend');
     if(b){b.hidden=!pend;b.textContent=pend}
+    var b2=document.getElementById('badgePend2'); if(b2){b2.hidden=!pend;b2.textContent=pend}
   }
   function pintaRuta(){
     var caja=document.getElementById('rutaChips'); if(!caja)return;
@@ -1870,7 +2044,7 @@ setSeason('ago');
       '<div class="td">'+T.d+'</div><h4>'+T.de+' a '+T.a+'</h4>'+
       '<span class="tt">'+ico+T.tren+'</span>'+
       '<dl><dt>Horario</dt><dd>'+T.hora+'</dd><dt>Duración</dt><dd>'+T.dur+'</dd><dt>Plaza</dt><dd>'+T.plaza+'</dd>'+
-      '<dt>Compra</dt><dd class="venta">'+T.venta+'</dd>'+(T.alt?'<dt>Plan B</dt><dd>'+T.alt+'</dd>':'')+'</dl></div>';
+      '<dt>Compra</dt><dd class="venta">'+T.venta+'</dd>'+(T.alt?'<dt>Plan B</dt><dd>'+T.alt+'</dd>':'')+'</dl>'+(T.url?'<a class="trlink" href="'+T.url+'" target="_blank" rel="noopener">Horarios, precios y fotos en Trip.com</a>':'')+'</div>';
     lista.appendChild(c);
   });
 })();
@@ -1908,6 +2082,115 @@ document.addEventListener('keydown',function(e){var t=e.target;if(t&&t.tagName==
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
   function mira(){caches.match('index.html',{ignoreSearch:true}).then(function(r){pon(r?'Lista para usar sin conexión en este móvil.':'Guardándola para usarla sin conexión…',!!r);if(!r)setTimeout(mira,3000)})}
   navigator.serviceWorker.register('sw.js').then(mira,function(){pon('Este navegador no permite guardarla sin conexión.')});
+})();
+</script>
+<script>
+/* ---------- ordenador: una pantalla por sección, como la app del móvil ----------
+   A partir de 1000 px se ve una sección cada vez, elegida en el menú de arriba, y el
+   día a día se lee de uno en uno. La dirección (#rutas, #dia5, #plan...) dice qué
+   pantalla está abierta, así que atrás y adelante del navegador funcionan. */
+(function(){
+  var mq=matchMedia('(min-width:1000px)'), B=document.body, nav=document.getElementById('topnav'), actual='inicio';
+  function enModo(){return B.classList.contains('landing')}
+  function landingDe(id){
+    if(!id)return null;
+    if(/^dia\d+$/.test(id))return 'rutas';
+    var e=document.getElementById(id); if(!e)return null;
+    var s=e.closest('[data-landing]'); return s?s.getAttribute('data-landing'):null;
+  }
+  function arriba(){window.scrollTo({top:0,behavior:'instant'})}
+  window.pestanas=function(cont){
+    if(!cont)return;
+    var subs=[].slice.call(cont.children).filter(function(x){return x.classList.contains('sub')});
+    var vieja=cont.querySelector(':scope>.subtabs'); if(vieja)vieja.remove();
+    if(subs.length<2)return;
+    var bar=document.createElement('div'); bar.className='subtabs'; bar.setAttribute('role','tablist');
+    function elige(k){
+      subs.forEach(function(x,j){x.classList.toggle('act',j===k)});
+      [].slice.call(bar.children).forEach(function(b,j){b.setAttribute('aria-selected',j===k?'true':'false')});
+      var r=bar.getBoundingClientRect(), tope=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--barH'))||62)+10;
+      if(enModo()&&r.top<=tope+1)window.scrollTo({top:cont.getBoundingClientRect().top+scrollY-tope-30,behavior:'instant'});
+    }
+    subs.forEach(function(x,k){
+      var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab');
+      b.textContent=x.getAttribute('data-t'); b.onclick=function(){elige(k)}; bar.appendChild(b);
+    });
+    cont.insertBefore(bar,subs[0]);
+    subs.forEach(function(x,j){x.classList.toggle('act',j===0)});
+    bar.firstChild.setAttribute('aria-selected','true');
+    [].slice.call(bar.children).slice(1).forEach(function(b){b.setAttribute('aria-selected','false')});
+  };
+  window.irDia=function(n,desplaza){
+    var dias=[].slice.call(document.querySelectorAll('#routebox .day')); if(!dias.length)return;
+    n=Math.max(1,Math.min(dias.length,n|0||1)); diaSel=n;
+    dias.forEach(function(d,i){d.classList.toggle('vis',i+1===n)});
+    [].slice.call(document.querySelectorAll('.diasel button')).forEach(function(b){
+      if(+b.getAttribute('data-n')===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+    var pg=document.querySelector('.diapager');
+    if(pg){
+      var a=pg.querySelector('.ant'), s=pg.querySelector('.sig'), da=dias[n-2], ds=dias[n];
+      a.disabled=!da; s.disabled=!ds;
+      if(da)a.innerHTML='<small>‹ Día '+(n-1)+' · '+da.querySelector('.daynum b').textContent+'</small><span>'+da.getAttribute('data-t')+'</span>';
+      if(ds)s.innerHTML='<small>Día '+(n+1)+' · '+ds.querySelector('.daynum b').textContent+' ›</small><span>'+ds.getAttribute('data-t')+'</span>';
+    }
+    if(enModo()){
+      var sel=document.querySelector('.diasel');
+      if(sel&&desplaza){var r=sel.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)window.scrollTo({top:r.top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--barH'))||62)-14,behavior:'instant'})}
+      if(history.replaceState&&actual==='rutas')history.replaceState(null,'','#dia'+n);
+    }
+    if(typeof sincroniza==='function')sincroniza();
+  };
+  function activa(l){
+    actual=l;
+    [].slice.call(document.querySelectorAll('[data-landing]')).forEach(function(s){s.classList.toggle('act',s.getAttribute('data-landing')===l)});
+    [].slice.call(nav.querySelectorAll('a')).forEach(function(a){
+      if(a.getAttribute('data-l')===l)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    [].slice.call(document.querySelectorAll('[data-landing].act .rv')).forEach(function(e){e.classList.add('in')});
+    var v=document.querySelector('.hero .herovid'); if(v){if(l==='inicio'){var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){})}else if(v.pause)v.pause()}
+    requestAnimationFrame(function(){dispatchEvent(new Event('resize'))});
+  }
+  function ve(hash,guarda){
+    var id=String(hash||'').replace(/^#/,''), l=landingDe(id)||'inicio', m=id.match(/^dia(\d+)$/);
+    activa(l);
+    if(m){irDia(+m[1]);arriba()}
+    else{
+      if(l==='rutas')irDia(diaSel);
+      var e=id&&document.getElementById(id);
+      if(e&&!e.hasAttribute('data-landing'))requestAnimationFrame(function(){e.scrollIntoView({block:'start',behavior:'instant'})});
+      else arriba();
+    }
+    if(guarda)history.pushState(null,'','#'+(id||'inicio'));
+    document.title=(l==='inicio'?'':((nav.querySelector('[data-l="'+l+'"]')||{}).firstChild||{textContent:''}).textContent+' · ')+'China 2027 · Plan de viaje';
+  }
+  document.addEventListener('click',function(ev){
+    if(!enModo()||ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey)return;
+    var a=ev.target.closest&&ev.target.closest('a[href^="#"]'); if(!a)return;
+    var h=a.getAttribute('href'); if(h.length<2||!landingDe(h.slice(1)))return;
+    ev.preventDefault(); ve(h,true);
+  });
+  addEventListener('popstate',function(){if(enModo())ve(location.hash,false)});
+  document.addEventListener('keydown',function(ev){
+    if(!enModo()||actual!=='rutas'||ev.altKey||ev.metaKey||ev.ctrlKey)return;
+    if(ev.target.closest&&ev.target.closest('input,textarea,select,[contenteditable]'))return;
+    var vw=document.getElementById('viewer'); if(vw&&vw.classList.contains('on'))return;
+    if(ev.key==='ArrowRight'){ev.preventDefault();irDia(diaSel+1,true)}
+    if(ev.key==='ArrowLeft'){ev.preventDefault();irDia(diaSel-1,true)}
+  });
+  function modo(){
+    if(mq.matches){B.classList.add('landing');ve(location.hash,false)}
+    else{
+      var era=actual; B.classList.remove('landing');
+      [].slice.call(document.querySelectorAll('[data-landing].act')).forEach(function(s){s.classList.remove('act')});
+      var e=document.getElementById(era==='inicio'?'top':era); if(e)e.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  /* el día que abre: hoy si estáis de viaje; si no, el primero */
+  var hoy=new Date(), ini=new Date(2027,6,31), d=Math.floor((hoy-ini)/864e5)+1;
+  if(d>=1&&d<=16)diaSel=d;
+  pestanas(document.querySelector('#extrasbox>.routeextra'));
+  pestanas(document.getElementById('places'));
+  pestanas(document.querySelector('#plan>.wrap'));
+  mq.addEventListener('change',modo); modo();
 })();
 </script>
 </body>
