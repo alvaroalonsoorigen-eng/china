@@ -1,6 +1,6 @@
 /* Service worker de la guía: la guarda en el móvil para usarla sin conexión.
-   Lo genera build.py; d4b98a39930d es el hash de index.html. */
-var CACHE = 'china27-d4b98a39930d';
+   Lo genera build.py; 3985e9adbe5c es el hash de index.html. */
+var CACHE = 'china27-3985e9adbe5c';
 var BASICO = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'calendario.ics'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BASICO); }).then(function () { return self.skipWaiting(); }));
