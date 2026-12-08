@@ -748,6 +748,16 @@ body.landing .diapager button:hover:not(:disabled){border-color:var(--rc,var(--b
 body.landing .diapager button:disabled{visibility:hidden}
 body.landing .diapager small{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--rc,var(--brand))}
 body.landing .diapager span{font-size:.92rem;font-weight:650;line-height:1.3}
+body.landing{--mapH:min(calc(100dvh - var(--barH,62px) - 150px),720px)}
+body.landing .routeextra{margin-top:0;padding-top:0;border-top:0}
+body.landing .topnav a:focus-visible,body.landing .diasel button:focus-visible,body.landing .diapager button:focus-visible,
+body.landing .subtabs button:focus-visible,body.landing .tnapp:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+body.landing .diasel button.hecho::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--st-ok);margin-top:3px}
+body.landing .diasel button[aria-current="true"].hecho::after{background:#fff}
+@media (max-width:1239px){body.landing .tnmarca small{display:none}body.landing .topnav a{padding:0 8px}
+  body.landing .topnav a[aria-current="page"]::after{left:8px;right:8px}
+  body.landing .routegrid{grid-template-columns:minmax(0,1fr) 360px;gap:30px}}
+@media (max-width:1099px){body.landing .tnapp{display:none}body.landing .seasonbar .in{gap:10px;padding:0 16px}}
 .trc a.trlink{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:700;color:var(--brand)}
 @media print{body.landing [data-landing],body.landing .sub,body.landing #routebox .day{display:block!important}
   body.landing .subtabs,body.landing .diasel,body.landing .diapager,.topnav,.tnapp,.tnmarca{display:none!important}}
@@ -865,7 +875,7 @@ body.landing .diapager span{font-size:.92rem;font-weight:650;line-height:1.3}
         <span><i class="lgline" style="border-top:5px solid #3C3E46"></i> Tren</span>
         <span><i class="lgline" style="border-top:4px dashed #3C3E46"></i> Avión</span>
         <span><i class="lgline" style="border-top:3px dotted #8A8C93"></i> Bus o coche</span>
-        <span class="mute">El trazado se enciende según el día que estás leyendo</span>
+        <span class="mute">El trazado se enciende con el día que estás viendo</span>
       </div>
     </div>
     </div>
@@ -2766,7 +2776,7 @@ function pintaTeselas(){
   var dpr=Math.min(window.devicePixelRatio||1,2);
   var z=Math.round(Math.log(S*(r.width/vista[2])*dpr/256)/Math.LN2);
   // hasta el nivel 6 el relieve propio tiene más detalle que las teselas y es más limpio
-  if(z<7){gTiles.innerHTML='';teselas={};return}
+  if(z<7){gTiles.innerHTML='';teselas={};svg.classList.remove('contiles');return}
   z=Math.max(3,Math.min(14,z));
   var n=Math.pow(2,z), lado=S/n;
   var tx0=Math.floor(((vista[0]-DX)/S+X0)*n), tx1=Math.floor(((vista[0]+vista[2]-DX)/S+X0)*n);
@@ -3629,12 +3639,22 @@ document.addEventListener('keydown',function(e){var t=e.target;if(t&&t.tagName==
     bar.firstChild.setAttribute('aria-selected','true');
     [].slice.call(bar.children).slice(1).forEach(function(b){b.setAttribute('aria-selected','false')});
   };
+  function marcaHechos(){
+    var dias=document.querySelectorAll('#routebox .day');
+    [].slice.call(document.querySelectorAll('.diasel button')).forEach(function(b){
+      var d=dias[+b.getAttribute('data-n')-1], h=d&&d.querySelector('.dhecho[aria-pressed="true"]');
+      b.classList.toggle('hecho',!!h); if(h)b.title=b.title.replace(/ \(hecho\)$/,'')+' (hecho)';
+    });
+  }
+  document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.dhecho'))setTimeout(marcaHechos,50)});
+  setTimeout(marcaHechos,1500);
   window.irDia=function(n,desplaza){
     var dias=[].slice.call(document.querySelectorAll('#routebox .day')); if(!dias.length)return;
     n=Math.max(1,Math.min(dias.length,n|0||1)); diaSel=n;
     dias.forEach(function(d,i){d.classList.toggle('vis',i+1===n)});
     [].slice.call(document.querySelectorAll('.diasel button')).forEach(function(b){
       if(+b.getAttribute('data-n')===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+    marcaHechos();
     var pg=document.querySelector('.diapager');
     if(pg){
       var a=pg.querySelector('.ant'), s=pg.querySelector('.sig'), da=dias[n-2], ds=dias[n];
@@ -3699,7 +3719,9 @@ document.addEventListener('keydown',function(e){var t=e.target;if(t&&t.tagName==
   pestanas(document.querySelector('#extrasbox>.routeextra'));
   pestanas(document.getElementById('places'));
   pestanas(document.querySelector('#plan>.wrap'));
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
   mq.addEventListener('change',modo); modo();
+  addEventListener('load',function(){if(enModo())ve(location.hash,false)});
 })();
 </script>
 </body>
