@@ -9,7 +9,7 @@ retomar el proyecto sin conocer su historia.
 ## 1. Qué es esto
 
 Un **documento de viaje** que compara **4 rutas** para dos semanas de agosto de 2027.
-**Los vuelos ya están comprados** (Air China, 1.045,71 euros): Madrid a Pekín el sábado 31
+**Los vuelos están elegidos pero NO comprados** (Air China, 1.045,71 euros por persona al elegirlos; 1.042 a 19 de diciembre de 2026): Madrid a Pekín el sábado 31
 de julio a la 01:50, llegada a Pekín a las 18:50; Shanghái Pudong a Barcelona el lunes 16
 de agosto a las 00:40, llegada a las 07:55. Todas las rutas van de Pekín a Shanghái. Son
 dos hombres de 32 años, ritmo intenso, sin techo de presupuesto, que viven en Zaragoza.
@@ -276,6 +276,15 @@ Identidad heredada del planificador que Álvaro tomó como referencia:
   ruta tiene dos tonos: `hex` para la interfaz clara y `hexm`, más claro, para el mapa.
 - **Ordenador** (a partir de 1000 px): rejilla de dos columnas, itinerario que se
   desplaza y mapa fijo de 430 px al lado.
+- **Ordenador por pantallas** (desde el 8 de diciembre de 2026, a partir de 1000 px): el script pone
+  la clase `landing` en `body`, la barra de arriba lleva un menú (Inicio, El viaje, Día a día,
+  Hoteles y avisos, Trenes, Sitios, Vídeos y Plan) y solo se ve la sección elegida
+  (atributo `data-landing` de cada sección). La dirección manda: `#rutas`, `#dia5`, `#plan`, y
+  atrás y adelante del navegador funcionan. Día a día se lee de uno en uno con el selector de
+  días, los botones de anterior y siguiente o las flechas del teclado, y el mapa sigue al día
+  elegido (`diaSel`). Hoteles y avisos, Sitios y Plan van en pestañas (`.sub` con `data-t`,
+  montadas por `pestanas()`). Los extras de la ruta se pintan en `#extrasbox`, no en `#routebox`.
+  En el móvil no cambia nada: página larga con la barra de abajo.
 - **Móvil**: barra inferior fija tipo app con Inicio, Rutas, Trenes, Vídeos y Plan, con
   resaltado según la sección visible. El mapa va en versión compacta, de 155 px de alto,
   para que no se coma la pantalla mientras se lee el itinerario.
@@ -335,7 +344,7 @@ hay que copiar `index.html`, sus acompañantes **y la carpeta `fuentes/`**, y `g
 
 ## 13. Contexto que no se ve en el código
 
-- **Vuelos comprados**: entrada por Pekín el sábado 31 de julio de 2027 a las 18:50 y
+- **Vuelos elegidos, aún sin comprar** (aclarado por Álvaro el 20 de diciembre de 2026): entrada por Pekín el sábado 31 de julio de 2027 a las 18:50 y
   salida desde Pudong a las 00:40 del lunes 16 de agosto. Confirmado en Kayak el 6 de
   diciembre de 2026: el directo Madrid 01:50 a Pekín 18:50 existe en el programa de 2027
   y la combinación costaba unos 1.048 euros por persona.
