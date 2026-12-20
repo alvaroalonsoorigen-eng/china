@@ -22,6 +22,8 @@ self.addEventListener('fetch', function (e) {
         if (r && r.ok && r.type === 'basic') c.put(clave, r.clone());
         return r;
       }).catch(function () { return guardado; });
+      /* la página: primero la red (siempre la última versión), lo guardado si no hay red o tarda más de 4 s */
+      if (e.request.mode === 'navigate') return Promise.race([red, new Promise(function (ok) { setTimeout(function () { ok(guardado || red); }, 4000); })]).then(function (r) { return r || guardado; });
       return guardado || red;
     });
   }));
