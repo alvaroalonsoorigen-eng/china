@@ -1023,17 +1023,14 @@ body.landing .diasel button[aria-current="true"].hecho::after{background:#fff}
 
     </div>
 
-    <div class="sub" data-t="Guardar para los dos">
+    <div class="sub" data-t="Guardar para todos">
     <div class="sync rv" id="sync">
       <div class="syncst"><i id="syncDot"></i><span id="syncTxt">Comprobando…</span></div>
-      <details><summary>Guardar los checks para los dos (configurar una vez en cada móvil)</summary>
-        <ol>
-          <li>En GitHub: Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
-          <li>Repository access: Only select repositories, y elegid <b>china</b>. Permissions: Contents, <b>Read and write</b>. Caducidad: hasta después del viaje.</li>
-          <li>Copiad la clave y pegadla aquí. Se queda solo en este móvil: no se publica ni se manda a nadie más que a GitHub.</li>
-        </ol>
+      <details><summary>Guardar para todos</summary>
+        <p><b>¿Te han pasado un enlace de invitación?</b> Ábrelo una vez en tu móvil y listo: lo que marques o añadas se guarda para todos. No hace falta cuenta de nada.</p>
+        <p class="sm mute">Solo para quien organiza, una vez: en GitHub, Settings, Developer settings, Fine-grained tokens, una clave con acceso solo al repositorio <b>china-datos</b> y permiso Contents de lectura y escritura, con caducidad después del viaje. Pégala aquí, guarda y pulsa «Copiar enlace de invitación» para mandarlo por WhatsApp.</p>
         <div class="vrow"><input id="tokIn" type="password" placeholder="Clave de GitHub (github_pat_…)" autocomplete="off"><input id="quienIn" placeholder="Vuestro nombre (opcional)"></div>
-        <div class="vrow"><button type="button" class="btn" id="tokSave">Guardar clave</button><button type="button" class="btn ghost" id="tokDel">Olvidar clave</button></div>
+        <div class="vrow"><button type="button" class="btn" id="tokSave">Guardar clave</button><button type="button" class="btn ghost" id="tokDel">Olvidar clave</button><button type="button" class="btn" id="tokInv">Copiar enlace de invitación</button></div>
         <p class="sm mute">Sin clave, la guía funciona igual y los checks se guardan solo en este móvil hasta que la pongáis.</p>
       </details>
     </div>
@@ -3389,12 +3386,14 @@ setSeason('ago');
 </script>
 <script>
 /* ---------- base de datos en GitHub: checks, lista propia y consejos de vídeos ----------
-   estado.json vive en la rama "datos" del repositorio (así guardar no republica la web).
+   estado.json vive en el repositorio china-datos, aparte de la web (así guardar no la republica
+   y una clave filtrada nunca puede tocarla). Los demás entran con un enlace de invitación
+   que lleva la clave tras el #, la parte que no llega a ningún servidor.
    Leer no necesita clave. Escribir usa una clave de GitHub limitada a este repositorio que
    cada uno pega en su móvil y se queda en su navegador. Sin clave o sin conexión, los
    cambios se guardan en una cola local y se suben cuando se pueda. */
 (function(){
-  var REPO='alvaroalonsoorigen-eng/china', RAMA='datos', API='https://api.github.com/repos/'+REPO+'/contents/estado.json';
+  var REPO='alvaroalonsoorigen-eng/china-datos', RAMA='main', API='https://api.github.com/repos/'+REPO+'/contents/estado.json';
   var LS={est:'china27-estado',cola:'china27-cola',tok:'china27-token',quien:'china27-quien'};
   function lee(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
   function pon(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -3402,6 +3401,8 @@ setSeason('ago');
   function dec(b){return decodeURIComponent(escape(atob(b.replace(/\n/g,''))))}
   function enc(t){return btoa(unescape(encodeURIComponent(t)))}
   var vacio={version:1,checks:{},pendientes:[],tips:[]};
+  /* enlace de invitación: #invita=… (mismo formato que la app) */
+  (function(){var m=location.hash.match(/^#invita=([\w-]+)/);if(!m)return;try{var s=m[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var o=JSON.parse(decodeURIComponent(escape(atob(s))));if(o.k)localStorage.setItem(LS.tok,o.k);if(o.q)localStorage.setItem(LS.quien,o.q);history.replaceState(null,'',location.pathname+'#plan');window.__invitado=1}catch(e){}})();
   var base=lee(LS.est,vacio), cola=lee(LS.cola,[]), ocupado=false, ultimo=null;
   function aplica(e,op){
     e=JSON.parse(JSON.stringify(e||vacio)); e.checks=e.checks||{}; e.pendientes=e.pendientes||[]; e.tips=e.tips||[];
@@ -3532,6 +3533,7 @@ setSeason('ago');
   var pf=document.getElementById('pform'); if(pf)pf.addEventListener('submit',function(ev){ev.preventDefault();var i=document.getElementById('ptexto');if(!i.value.trim())return;op({t:'p+',x:{id:Date.now().toString(36),txt:i.value.trim()}});i.value=''});
   var vf=document.getElementById('vform'); if(vf)vf.addEventListener('submit',function(ev){ev.preventDefault();var tx=document.getElementById('vtexto'),u=document.getElementById('vurl'),c=document.getElementById('vciudad');
     if(!tx.value.trim())return;op({t:'t+',x:{id:Date.now().toString(36),c:c.value,txt:tx.value.trim(),url:/^https?:\/\//i.test(u.value.trim())?u.value.trim():''}});tx.value='';u.value=''});
+  var ti=document.getElementById('tokInv'); if(ti)ti.onclick=function(){var k=tok();if(!k){alert('Primero guarda la clave en este móvil.');return}var o=JSON.stringify({b:'gh',k:k,f:''});var u=location.origin+location.pathname+'#invita='+btoa(unescape(encodeURIComponent(o))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){alert('Enlace copiado. Mándalo solo a quien viaja: quien lo tenga puede guardar en la base de datos.')},function(){prompt('Copia este enlace:',u)})};
   var ts=document.getElementById('tokSave'); if(ts)ts.onclick=function(){var v=document.getElementById('tokIn').value.trim(),q=document.getElementById('quienIn').value.trim();
     try{if(v)localStorage.setItem(LS.tok,v);if(q)localStorage.setItem(LS.quien,q)}catch(e){}document.getElementById('tokIn').value='';carga().then(sube)};
   var td=document.getElementById('tokDel'); if(td)td.onclick=function(){try{localStorage.removeItem(LS.tok)}catch(e){}resumen()};

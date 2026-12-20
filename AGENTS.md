@@ -179,8 +179,10 @@ los `r:[...]` de `places.js`, `seasons.js` y los textos de la plantilla.
 
 ## 6 bis. Base de datos, vídeos y lo aprendido del viaje real
 
-- **Base de datos en GitHub**: `estado.json` en la rama `datos` del repositorio (no en `main`,
-  para que guardar no republique la web). Guarda `checks` (claves `c:` del calendario de
+- **Base de datos en GitHub**: desde el 20 de diciembre de 2026, `estado.json` en el repositorio aparte
+  `alvaroalonsoorigen-eng/china-datos` (rama `main`), para que una clave filtrada no pueda tocar la web.
+  Los demás no tienen cuenta: entran con un **enlace de invitación** (`#invita=…`, la clave va tras el #)
+  que Álvaro genera en Plan con «Copiar enlace de invitación». La rama `datos` de `china` ya no se usa. Guarda `checks` (claves `c:` del calendario de
   compra, `d:` de cada día, `p:` de la lista propia), `pendientes` y `tips` de vídeos. Leer
   no necesita clave; escribir usa una clave fine-grained de GitHub (Contents: read and write,
   solo el repositorio china) que cada uno pega en su móvil y queda en su localStorage. Sin

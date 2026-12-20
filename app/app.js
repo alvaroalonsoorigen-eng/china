@@ -122,7 +122,7 @@ function ponReserva(id, campos) {
 
 /* ================= sincronía: GitHub o Cloudflare ================= */
 var SYNC = (function () {
-  var REPO = 'alvaroalonsoorigen-eng/china', API = 'https://api.github.com/repos/' + REPO + '/contents/estado.json', RAMA = 'datos';
+  var REPO = 'alvaroalonsoorigen-eng/china-datos', API = 'https://api.github.com/repos/' + REPO + '/contents/estado.json', RAMA = 'main';
   var ocupado = false, ultimo = '', msg = '';
   function dec(b) { return decodeURIComponent(escape(atob(b.replace(/\n/g, '')))); }
   function enc(t) { return btoa(unescape(encodeURIComponent(t))); }
@@ -212,7 +212,7 @@ function leeInvitacion() {
   try {
     var o = JSON.parse(deb64u(m[1]));
     ST.conf.backend = o.b === 'cf' ? 'cf' : 'gh';
-    if (o.k) ST.conf.token = o.k; if (o.u) ST.conf.url = o.u; if (o.c) ST.conf.codigo = o.c; if (o.f) ST.conf.frase = o.f;
+    if (o.k) { ST.conf.token = o.k; try { localStorage.setItem('china27-token', o.k); } catch (e) {} } if (o.u) ST.conf.url = o.u; if (o.c) ST.conf.codigo = o.c; if (o.f) ST.conf.frase = o.f;
     history.replaceState(null, '', location.pathname + '#hoy');
     return guarda().then(function () { return CIF.prepara(ST.conf.frase); }).then(function () { toast('Móvil emparejado: ya compartís checks y reservas'); return true; });
   } catch (e) { toast('El enlace de invitación no es válido'); return Promise.resolve(false); }
@@ -519,8 +519,8 @@ function ajustesHTML() {
     '<label class="f" for="aCambio">Yuanes por euro, para el presupuesto</label><input type="number" step="0.01" id="aCambio" value="' + esc(c.cambio || 8.2) + '">' +
     '<details class="blk" style="margin-top:14px"><summary>Emparejar los dos móviles</summary><div>' +
     '<p class="sm">Lo configura uno solo, una vez. Después se genera un enlace de invitación y el otro solo tiene que abrirlo. El enlace contiene la clave: mandadlo solo entre vosotros.</p>' +
-    '<label class="f" for="aBack">Dónde se guarda</label><select id="aBack"><option value="gh">GitHub (rama datos del repositorio)</option><option value="cf">Servicio propio en Cloudflare</option></select>' +
-    '<div id="aGh"><label class="f" for="aTok">Clave de GitHub (fine-grained, solo el repositorio china, Contents: read and write)</label><input type="password" id="aTok" autocomplete="off" placeholder="' + (c.token ? 'Guardada. Escribid otra para cambiarla' : 'github_pat_…') + '"></div>' +
+    '<label class="f" for="aBack">Dónde se guarda</label><select id="aBack"><option value="gh">GitHub (repositorio china-datos)</option><option value="cf">Servicio propio en Cloudflare</option></select>' +
+    '<div id="aGh"><label class="f" for="aTok">Clave de GitHub (fine-grained, solo el repositorio china-datos, Contents: read and write)</label><input type="password" id="aTok" autocomplete="off" placeholder="' + (c.token ? 'Guardada. Escribid otra para cambiarla' : 'github_pat_…') + '"></div>' +
     '<div id="aCf"><label class="f" for="aUrl">Dirección del servicio</label><input type="url" id="aUrl" value="' + esc(c.url || '') + '" placeholder="https://china27.<cuenta>.workers.dev"><label class="f" for="aCod">Código del viaje</label><input type="password" id="aCod" autocomplete="off" placeholder="' + (c.codigo ? 'Guardado' : 'El que dé el servicio al crearlo') + '"></div>' +
     '<label class="f" for="aFrase">Frase del viaje, para cifrar las reservas</label><input type="password" id="aFrase" autocomplete="off" placeholder="' + (c.frase ? 'Guardada' : 'Una frase larga que solo sepáis vosotros') + '">' +
     '<div class="acc"><button type="button" class="btn" id="aOk">Guardar</button><button type="button" class="btn ghost" id="aInv">Copiar enlace de invitación</button></div>' +
