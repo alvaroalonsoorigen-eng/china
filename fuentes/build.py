@@ -35,7 +35,7 @@ import urllib.parse
 logo_svg = open(os.path.join(BASE, "logo.svg"), encoding="utf-8").read().strip()
 logo_uri = "data:image/svg+xml," + urllib.parse.quote(" ".join(logo_svg.split()))
 tpl = tpl.replace("/*__FAVICON__*/",
-                  '<link rel="icon" href="%s"><style>body.landing .tnmarca i{background:url("%s") center/cover!important}</style>' % (logo_uri, logo_uri))
+                  '<link rel="icon" href="%s"><style>body.landing .tnmarca i,.seasonbar .nlogo{background:url("%s") center/cover!important}</style>' % (logo_uri, logo_uri))
 
 imgs = json.load(open(os.path.join(BASE, "imgs.json")))
 # solo viajan las fotos que algun dato cita

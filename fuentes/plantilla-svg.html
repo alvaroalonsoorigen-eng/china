@@ -774,6 +774,12 @@ body.landing .diasel button[aria-current="true"].hecho::after{background:#fff}
 .fmid{background:#fff;border:1px dashed #DADADA;border-radius:12px;padding:4px 8px;font-size:.72rem;line-height:1.25;text-align:center;max-width:none;white-space:nowrap}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}.fchip{background:#E8F5EE;color:#1F7A5A;border-radius:999px;padding:5px 12px;font-size:.85rem}
 .fchip.warn{background:#FDF0E6;color:#A4551B}.fnote{margin:0;color:#666;font-size:.9rem}
+.seasonbar .now{display:flex;align-items:center;gap:0 4px;flex-wrap:wrap}
+.seasonbar .now .nlogo{display:none;width:22px;height:22px;border-radius:6px;flex:none;margin-right:6px}
+@media(max-width:999px){.seasonbar .now .nlogo{display:inline-block}}
+@media(max-width:560px){.seasonbar .now .nlarga{display:none}}
+.rutaChips a small{font-size:.75rem!important}
+.day a[href*="trip.com"],.routeextra a[href*="trip.com"]{display:inline-block;padding:6px 0}
 </style>
 </head>
 <body>
@@ -1818,7 +1824,7 @@ function setSeason(s){
   var S=SEASONS[s];
   $('#bt-may').setAttribute('aria-pressed', s==='may'?'true':'false');
   $('#bt-ago').setAttribute('aria-pressed', s==='ago'?'true':'false');
-  $('#seasonNow').innerHTML='<b>'+S.rango+'</b> · '+S.dias+' noches en China · '+S.vac+' días de vacaciones';
+  $('#seasonNow').innerHTML='<i class="nlogo"></i><b>'+S.rango+'</b> · '+S.dias+' noches<span class="nlarga"> en China · '+S.vac+' días de vacaciones</span>';
   $('#heroImg').src=src(S.hero); $('#heroImg').alt=S.heroAlt;
   $('#heroTitle').textContent=S.title;
   $('#heroPills').innerHTML=S.pills.map(function(p){return '<span class="pill">'+p+'</span>'}).join('');
