@@ -1,8 +1,6 @@
 {
  "version": 1,
- "checks": {
-  "c:vuelos-comprados": "2026-11-22"
- },
+ "checks": {},
  "pendientes": [],
  "tips": []
 }
