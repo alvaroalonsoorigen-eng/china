@@ -43,7 +43,7 @@
  "notaTrenes": "Nombres de estación tal como salen en Trip.com, para buscar el pedido y para enseñárselos al conductor del Didi. Las maletas grandes no caben encima del asiento: van en los estantes del extremo del vagón, así que pedid la fila 1 o la última. En el Didi normal (快车) entran dos maletas grandes; si el coche es pequeño, 优享 o 六座. Didi admite reservas hasta 7 días antes con precio cerrado.",
  "vuelos": {
   "tabla": "<table><thead><tr><th>Trayecto</th><th>Fecha</th><th>Salida</th><th>Llegada</th><th>Duración</th></tr></thead><tbody><tr class=\"best\"><td><b>Madrid a Pekín</b><br><span class=\"sm mute\">Directo, operado por Air China. MAD T1 a PEK T3</span></td><td class=\"n\">Sáb 31 jul</td><td class=\"n\">01:50</td><td class=\"n\">18:50<br><span class=\"sm mute\">hora de Pekín</span></td><td class=\"n\">11 h</td></tr><tr class=\"best\"><td><b>Shanghái a Barcelona</b><br><span class=\"sm mute\">Directo, operado por Air China. PVG T2 a BCN T1</span></td><td class=\"n\">Lun 16 ago</td><td class=\"n\">00:40<br><span class=\"sm mute\">la noche del domingo 15</span></td><td class=\"n\">07:55<br><span class=\"sm mute\">hora de España</span></td><td class=\"n\">13 h 15</td></tr></tbody></table>",
-  "nota": "Precio pagado: 1.045,71 euros por persona, con impuestos y recargos. A 19 de diciembre de 2026 esta misma combinación, directa en los dos sentidos, sale en Kayak por 1.042 euros por persona, y no hay otra directa en los dos sentidos más barata (Pudong a Madrid directo con China Eastern sube a 1.425 euros por persona). Las dos alternativas más baratas mantienen el directo de ida y hacen una escala a la vuelta, de día el lunes 16 (una noche más de hotel): <b>con SWISS por Zúrich</b>, 951 euros por persona, sale de Pudong a las 08:20 y llega a Barcelona a las 19:15 (16 h 55, escala de 1 h 15); y <b>con Lufthansa por Fráncfort</b>, 977 euros por persona, sale a las 10:55 y llega a las 23:05 (18 h 10, escala de 2 h 30). Ahorran de 65 a 90 euros por persona a cambio de 4 a 5 horas más de viaje. El directo Madrid 01:50 a Pekín 18:50 está confirmado en el programa de 2027."
+  "nota": "Precio al elegirlos, el 6 de diciembre de 2026: 1.045,71 euros por persona, con impuestos y recargos. A 19 de diciembre de 2026 esta misma combinación, directa en los dos sentidos, sale en Kayak por 1.042 euros por persona, y no hay otra directa en los dos sentidos más barata (Pudong a Madrid directo con China Eastern sube a 1.425 euros por persona). Las dos alternativas más baratas mantienen el directo de ida y hacen una escala a la vuelta, de día el lunes 16 (una noche más de hotel): <b>con SWISS por Zúrich</b>, 951 euros por persona, sale de Pudong a las 08:20 y llega a Barcelona a las 19:15 (16 h 55, escala de 1 h 15); y <b>con Lufthansa por Fráncfort</b>, 977 euros por persona, sale a las 10:55 y llega a las 23:05 (18 h 10, escala de 2 h 30). Ahorran de 65 a 90 euros por persona a cambio de 4 a 5 horas más de viaje. El directo Madrid 01:50 a Pekín 18:50 está confirmado en el programa de 2027."
  },
  "dias": [
   {
@@ -1465,9 +1465,9 @@
  ],
  "tareas": [
   {
-   "id": "c:vuelos-comprados",
-   "cuando": "Ya",
-   "titulo": "Vuelos comprados",
+   "id": "c:comprar-los-vuelos",
+   "cuando": "Ahora",
+   "titulo": "Comprar los vuelos",
    "texto": "Madrid a Pekín el sábado 31 de julio y Shanghái a Barcelona el lunes 16 de agosto a las 00:40, con Air China.",
    "fecha": null
   },
@@ -1625,8 +1625,7 @@
    "tipo": "vuelo",
    "fecha": "2027-07-31",
    "titulo": "Madrid a Pekín",
-   "detalle": "Air China, directo. MAD T1 01:50 a PEK T3 18:50",
-   "estado": "hecho"
+   "detalle": "Air China, directo. MAD T1 01:50 a PEK T3 18:50"
   },
   {
    "id": "r:t0-aeropuerto-de-peki",
@@ -1723,8 +1722,7 @@
    "tipo": "vuelo",
    "fecha": "2027-08-16",
    "titulo": "Shanghái Pudong a Barcelona",
-   "detalle": "Air China. PVG T2 00:40 del lunes 16 a BCN T1 07:55",
-   "estado": "hecho"
+   "detalle": "Air China. PVG T2 00:40 del lunes 16 a BCN T1 07:55"
   },
   {
    "id": "r:h-pekin-2027-07-31",

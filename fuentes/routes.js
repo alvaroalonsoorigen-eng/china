@@ -1231,7 +1231,7 @@ var ROUTES=[
 {id:8,oculta:true,name:"Taiwán, Avatar y el futuro",hex:"#2563EB",hexm:"#70A5FF",curve:.12,
  sub:"Pekín · Taipéi · Shenzhen · Fenghuang · Furong · Zhangjiajie · Xi'an · Shanghái",
  extra:'<h3 class="xh">Avisos operativos para esta ruta</h3>'+
-  '<p class="xlede">Entra por Pekín y sale por Shanghái, como los vuelos ya comprados, y por el camino junta Taiwán, la China tecnológica de Shenzhen y el corredor natural de Hunan con la Terracota. Es la más variada de las cuatro y también la que más logística pide.</p>'+
+  '<p class="xlede">Entra por Pekín y sale por Shanghái, como los vuelos elegidos, y por el camino junta Taiwán, la China tecnológica de Shenzhen y el corredor natural de Hunan con la Terracota. Es la más variada de las cuatro y también la que más logística pide.</p>'+
   '<div class="xgrid">'+
   '<div class="xcard"><h4>Dos fronteras de pasaporte</h4><p>Pekín a Taipéi el lunes 2 y Taipéi a Shenzhen el jueves 5 son vuelos internacionales: control de salida y de entrada, huellas y tarjeta de llegada. Contad dos horas y media de aeropuerto en cada uno. El resto del viaje es interior.</p></div>'+
   '<div class="xcard"><h4>Un solo día para la Ciudad Prohibida</h4><p>Solo cabe el domingo 1, porque cierra los lunes y el lunes 2 se vuela a Taiwán. La reserva con pasaporte abre el domingo 25 de julio a las 20:00 de Pekín (14:00 en España) y en agosto se agota en minutos.</p></div>'+
