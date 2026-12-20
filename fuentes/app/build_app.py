@@ -28,7 +28,7 @@ open(os.path.join(OUT, "fondo_mapa.jpg"), "wb").write(base64.b64decode(fondo))
 json.dump({"ruta": {k: ruta[k] for k in ("tramos", "nodos", "diaTramo", "vista")}, "fondo": mapa["fondo"]["caja"]},
           open(os.path.join(OUT, "mapa-ruta.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 
-for f in ("dm-sans-latin.woff2", "icon-180.png", "icon-192.png", "icon-512.png"):
+for f in ("logo.svg", "dm-sans-latin.woff2", "icon-180.png", "icon-192.png", "icon-512.png"):
     shutil.copyfile(os.path.join(F, f), os.path.join(OUT, f))
 shutil.copyfile(os.path.join(AQUI, "hero_720.mp4"), os.path.join(OUT, "hero_720.mp4"))
 shutil.copyfile(os.path.join(AQUI, "vuelo_ruta.mp4"), os.path.join(OUT, "vuelo_ruta.mp4"))
@@ -59,7 +59,7 @@ json.dump({"name": "China 2027", "short_name": "China 27", "lang": "es", "start_
 
 # lo que se guarda para ir sin red: todo menos las fotos grandes (se guardan al verlas) y el vídeo
 archivos = ["./", "index.html", "app.js?v=" + version, "app.css?v=" + version, "viaje.json", "mapa-ruta.json",
-            "fondo_mapa.jpg", "dm-sans-latin.woff2", "manifest.webmanifest", "icon-180.png", "icon-192.png",
+            "fondo_mapa.jpg", "dm-sans-latin.woff2", "manifest.webmanifest", "logo.svg", "icon-180.png", "icon-192.png",
             "icon-512.png", "calendario.ics", "img/indice.json"] + ["img/" + f for f in fotos if not f.endswith("-l.avif")]
 json.dump({"version": version, "archivos": archivos}, open(os.path.join(OUT, "precache.json"), "w"), separators=(",", ":"))
 peso = sum(os.path.getsize(os.path.join(OUT, a.split("?")[0])) for a in archivos if a != "./")

@@ -207,3 +207,8 @@ mark{background:#FFE9A8;border-radius:3px}
 details.blk>summary::after{flex-shrink:0}
 .row>.btn.sm{flex:1 1 0;white-space:nowrap;padding:0 10px}
 @media(max-width:520px){.fcard{padding:16px;border-radius:16px}.fprice b{font-size:1.6rem}.fcards{gap:14px}}
+
+/* logo */
+.top .logo{width:28px;height:28px;border-radius:8px;flex:none}
+.top .back:not([hidden])+.logo{display:none}
+nav.tabs .marca img{width:30px;height:30px;border-radius:9px;vertical-align:middle;margin-right:10px}

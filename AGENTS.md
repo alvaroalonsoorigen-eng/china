@@ -290,8 +290,10 @@ Identidad heredada del planificador que Álvaro tomó como referencia:
 - **Móvil**: barra inferior fija tipo app con Inicio, Rutas, Trenes, Vídeos y Plan, con
   resaltado según la sección visible. El mapa va en versión compacta, de 155 px de alto,
   para que no se coma la pantalla mientras se lee el itinerario.
-- **Favicon**: la bandera de China dibujada en SVG (rojo `#DE2910`, estrellas `#FFDE00`),
-  generada en `build.py`. Antes era la silueta del país. El corte de la rejilla y el de `mqEstrecho` tienen
+- **Logo** (desde el 20 de diciembre de 2026): `fuentes/logo.svg`, la Gran Muralla con su torre al
+  amanecer en rojo `#C53026` y ámbar `#F3A216`. Es el favicon, la marca de la cabecera de la guía y de
+  la app, y los iconos de instalar (`node iconos.mjs` desde `fuentes/` genera icon-180/192/512.png;
+  `iconos.py`, el de la bandera, ya no se usa). Antes, bandera de China y antes la silueta del país. El corte de la rejilla y el de `mqEstrecho` tienen
   que coincidir en 1000 px; si no, queda una franja de anchuras sin ninguno de los dos
   comportamientos.
 
