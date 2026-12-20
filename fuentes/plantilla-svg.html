@@ -761,6 +761,19 @@ body.landing .diasel button[aria-current="true"].hecho::after{background:#fff}
 .trc a.trlink{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:700;color:var(--brand)}
 @media print{body.landing [data-landing],body.landing .sub,body.landing #routebox .day{display:block!important}
   body.landing .subtabs,body.landing .diasel,body.landing .diapager,.topnav,.tnapp,.tnmarca{display:none!important}}
+.fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.fcard{background:#fff;border:1px solid #ECE7E1;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.fcard.sel{border-color:#C53026;box-shadow:0 0 0 2px rgba(197,48,38,.12)}
+.fhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.flab{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F7A5A}
+.fcard h3{margin:6px 0 4px;font-size:1.25rem}.fesc{color:#6B6B6B;font-size:.95rem}
+.fprice{text-align:right}.fprice{white-space:nowrap}.fprice b{display:block;color:#C53026;font-size:1.9rem;line-height:1}.fprice span{font-size:.8rem;color:#6B6B6B}
+.fleg{background:#F3F4F6;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"k a b" "k m m";align-items:center;gap:6px 8px}.fk{grid-area:k}.fleg>.fp:not(.r){grid-area:a}.fleg>.fp.r{grid-area:b}.fleg>.fmid{grid-area:m;justify-self:center}
+.fk{font-size:.72rem;font-weight:700;text-transform:uppercase;color:#555}
+.fp{display:flex;flex-direction:column;line-height:1.2}.fp.r{text-align:right}.fp b{font-size:1.2rem}.fp span{font-weight:600}.fp small{color:#777;font-size:.78rem}
+.fmid{background:#fff;border:1px dashed #DADADA;border-radius:12px;padding:4px 8px;font-size:.72rem;line-height:1.25;text-align:center;max-width:none;white-space:nowrap}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}.fchip{background:#E8F5EE;color:#1F7A5A;border-radius:999px;padding:5px 12px;font-size:.85rem}
+.fchip.warn{background:#FDF0E6;color:#A4551B}.fnote{margin:0;color:#666;font-size:.9rem}
 </style>
 </head>
 <body>
