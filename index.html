@@ -819,6 +819,8 @@ body.landing .tnmarca{min-height:40px}
 .bienv span{display:block;color:var(--mute);font-size:.85rem;margin-top:6px}
 .bienv button{margin-top:10px;min-height:44px;width:100%;border:0;border-radius:10px;background:#1F7A5A;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 @media(min-width:1000px){.bienv{bottom:24px}}
+.vcomprado #winTable .fcard.sel h3,.vcomprado #winTable .fcard.sel .fprice b{text-decoration:line-through;opacity:.6}
+.vcomprado #winTitle::after{content:" · comprados";color:var(--st-ok)}
 </style>
 </head>
 <body>
@@ -899,6 +901,7 @@ body.landing .tnmarca{min-height:40px}
     <div class="tw rv" id="winTable" style="margin-top:34px"></div>
     <p class="sm mute" style="margin-top:12px" id="winNote"></p>
     <div class="grid g2 rv" id="winCards" style="margin-top:34px"></div>
+    <ul class="check vcheck" id="vcheck" style="margin-top:28px"></ul>
   </div>
 </section>
 
@@ -3476,6 +3479,8 @@ function setSeason(s){
   $('#checklist').innerHTML=S.check.map(function(c){
     var k='c:'+slug(c[1]);
     return '<li data-k="'+k+'"><button type="button" class="ck" data-k="'+k+'" aria-label="Marcar como hecho: '+c[1].replace(/"/g,'')+'">'+ICOCK+'</button><span class="when">'+c[0]+'</span><div><strong>'+c[1]+'</strong><p>'+c[2]+'</p></div></li>';}).join('');
+  var cv=S.check.filter(function(c){return /vuelo/i.test(c[1])}).slice(-1)[0];
+  if(cv){var kv='c:'+slug(cv[1]);window.KVUELO=kv;$('#vcheck').innerHTML='<li data-k="'+kv+'"><button type="button" class="ck" data-k="'+kv+'" aria-label="Marcar los vuelos como comprados">'+ICOCK+'</button><span class="when">Vuelos</span><div><strong>Vuelos comprados</strong><p>Marcadlo en cuanto los compréis: se tacha para todos.</p></div></li>'}
   if(window.DBV)DBV.pinta();
   showRoute(current);
 }
@@ -3594,6 +3599,7 @@ setSeason('ago');
       var dia=b.closest('.day'); if(dia)dia.classList.toggle('hecho',on);
       var dh=b.closest('.dhecho'); if(dh)dh.setAttribute('aria-pressed',on?'true':'false');
     });
+    document.body.classList.toggle('vcomprado',!!(window.KVUELO&&e.checks[window.KVUELO]));
   }
   function fechaDe(c){
     var M={marzo:2,abril:3,mayo:4,junio:5,julio:6,agosto:7}, t=c[0].toLowerCase();
