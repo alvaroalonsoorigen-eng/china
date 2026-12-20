@@ -200,3 +200,10 @@ mark{background:#FFE9A8;border-radius:3px}
 .fmid{background:#fff;border:1px dashed #DADADA;border-radius:12px;padding:4px 8px;font-size:.72rem;line-height:1.25;text-align:center;max-width:none;white-space:nowrap}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}.fchip{background:#E8F5EE;color:#1F7A5A;border-radius:999px;padding:5px 12px;font-size:.85rem}
 .fchip.warn{background:#FDF0E6;color:#A4551B}.fnote{margin:0;color:#666;font-size:.9rem}
+
+/* ajustes de móvil, 20 de diciembre de 2026 */
+.btn{text-align:center;line-height:1.25;padding-top:8px;padding-bottom:8px}
+.res .row>.chip{white-space:nowrap;flex-shrink:0}
+details.blk>summary::after{flex-shrink:0}
+.row>.btn.sm{flex:1 1 0;white-space:nowrap;padding:0 10px}
+@media(max-width:520px){.fcard{padding:16px;border-radius:16px}.fprice b{font-size:1.6rem}.fcards{gap:14px}}

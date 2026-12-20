@@ -558,7 +558,7 @@ PANT.guia = function (m) {
       (b.tabla ? '<div class="tw" style="margin-top:12px">' + b.tabla + '</div>' : '') + '</div></details>';
   }).join('') + '</div>';
   h += '<div class="sec"><h2>Trenes: cómo no equivocarse</h2><div class="card sm">' + esc(V.notaTrenes) + '</div></div>';
-  h += '<div class="sec"><h2>Vuelos elegidos, por comprar</h2><div class="card"><div class="tw">' + V.vuelos.tabla + '</div><p class="sm muted" style="margin-top:8px">' + esc(V.vuelos.nota) + '</p></div></div>';
+  h += '<div class="sec"><h2>Vuelos elegidos, por comprar</h2><div>' + V.vuelos.tabla + '</div><p class="sm muted" style="margin-top:10px">' + esc(V.vuelos.nota) + '</p></div>';
   var tips = (V.consejos.map(function (t) { return { c: t.ciudad, txt: t.texto, url: t.url }; })).concat((estado().tips || []).map(function (t) { return { c: t.c, txt: t.txt, url: t.url, id: t.id }; }));
   var ciudades = []; tips.forEach(function (t) { if (ciudades.indexOf(t.c) < 0) ciudades.push(t.c); });
   h += '<div class="sec"><h2>Consejos de vídeos</h2>' + ciudades.map(function (c) {
