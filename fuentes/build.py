@@ -11,7 +11,8 @@ tpl = io.open(os.path.join(BASE, "plantilla-svg.html"), encoding="utf-8").read()
 
 for marca, fichero in (("/*__ROUTES__*/", "routes.js"),
                        ("/*__SEASONS__*/", "seasons.js"),
-                       ("/*__PLACES__*/", "places.js")):
+                       ("/*__PLACES__*/", "places.js"),
+                       ("/*__HISTORIA__*/", "historia.js")):
     assert tpl.count(marca) == 1, "falta el marcador " + marca
     tpl = tpl.replace(marca, io.open(os.path.join(BASE, fichero), encoding="utf-8").read())
 

@@ -578,6 +578,9 @@ PANT.guia = function (m) {
     return '<details class="blk g"><summary>' + esc(s.titulo) + '</summary><div><p class="sm muted">' + esc(s.sub) + '</p><p class="sm" style="margin-top:8px">' + s.texto + '</p><div class="pgrid">' +
       s.fotos.map(function (p, j) { return '<button type="button" data-s="' + i + '" data-j="' + j + '" aria-label="Ver foto: ' + esc(p.pie) + '"><img loading="lazy" alt="" src="' + img(p.k, 's') + '"></button>'; }).join('') + '</div></div></details>';
   }).join('') + '</div>';
+  if (V.historia) h += '<div class="sec"><h2>Historia en 20 hitos</h2><p class="sm muted" style="margin-bottom:10px">Para entender lo que veréis: cada hito dice dónde se ve en la ruta.</p>' + V.historia.map(function (x) {
+    return '<details class="blk"><summary><span><span class="sm" style="color:var(--brand);font-weight:700;display:block">' + esc(x.f) + '</span>' + esc(x.t) + '</span></summary><div style="padding:0 16px 16px"><p>' + esc(x.x) + '</p><p class="sm" style="margin-top:8px"><b>En el viaje:</b> ' + esc(x.d) + '</p>' + (x.a ? '<p class="sm" style="margin-top:6px;color:var(--warn)"><b>Abierto:</b> ' + esc(x.a) + '</p>' : '') + '</div></details>';
+  }).join('') + '</div>';
   h += '<p class="sm muted sec">Fotografías de Wikimedia Commons (el autor y el archivo salen en el visor), vídeo de portada de Pexels, relieve de Natural Earth.</p></div>';
   m.innerHTML = h;
   $$('.pgrid button', m).forEach(function (b) { b.onclick = function () { abreFotos(V.sitios[+b.dataset.s].fotos, +b.dataset.j); }; });

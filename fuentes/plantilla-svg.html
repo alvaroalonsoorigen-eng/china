@@ -789,6 +789,19 @@ body.landing .diasel button[aria-current="true"].hecho::after{background:#fff}
 @media(max-width:560px){.chip-main .cm-nom{display:none}}
 @media(max-width:999px){.day a[href*="trip.com"],.routeextra a[href*="trip.com"]{padding:12px 0;margin:-6px 0}}
 body.landing .tnmarca{min-height:40px}
+.hfil{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
+.hfil button{border:1px solid var(--line,#E6E1DA);background:#fff;border-radius:999px;padding:0 16px;min-height:42px;font:inherit;font-weight:650;color:var(--ink2,#444);cursor:pointer}
+.hfil button[aria-selected=true]{background:#C53026;border-color:#C53026;color:#fff}
+.hlist{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid #EADFD3;display:flex;flex-direction:column;gap:16px;max-width:860px}
+.hlist li{position:relative;background:#fff;border:1px solid #ECE7E1;border-radius:14px;padding:18px 20px}
+.hlist li::before{content:"";position:absolute;left:-30px;top:24px;width:12px;height:12px;border-radius:50%;background:#C53026;box-shadow:0 0 0 4px #F9F7F4}
+.hlist .hg{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F7A5A}
+.hlist .hf{font-weight:700;color:#C53026;font-size:.95rem;margin-top:4px}
+.hlist h3{margin:4px 0 8px;font-size:1.2rem}
+.hlist p{margin:0;line-height:1.6}
+.hlist .hd{margin-top:10px;font-size:.92rem;background:#F3F4F6;border-radius:10px;padding:8px 12px}
+.hlist .ha{margin-top:8px;font-size:.88rem;color:#A4551B;background:#FDF0E6;border-radius:10px;padding:8px 12px}
+@media(max-width:560px){.hlist{padding-left:16px}.hlist li{padding:14px 14px}.hlist li::before{left:-23px}}
 </style>
 </head>
 <body>
@@ -809,6 +822,7 @@ body.landing .tnmarca{min-height:40px}
       <a href="#hoteles" data-l="hoteles">Hoteles y avisos</a>
       <a href="#trenes" data-l="trenes">Trenes</a>
       <a href="#sitios" data-l="sitios">Sitios</a>
+      <a href="#historia" data-l="historia">Historia</a>
       <a href="#videos" data-l="videos">Vídeos</a>
       <a href="#plan" data-l="plan">Plan<em class="badge-n" id="badgePend2" hidden></em></a>
     </nav>
@@ -841,6 +855,7 @@ body.landing .tnmarca{min-height:40px}
       <a href="#hoteles"><b>Hoteles y avisos</b><span>Dónde dormís, alternativas, spas y mercados</span></a>
       <a href="#trenes"><b>Trenes</b><span>Todos los trayectos y cuándo se compran</span></a>
       <a href="#sitios"><b>Sitios</b><span>Qué se ve en cada parada</span></a>
+      <a href="#historia"><b>Historia</b><span>China en 20 hitos, ligados a la ruta</span></a>
       <a href="#videos"><b>Vídeos</b><span>Consejos de vídeos por ciudad</span></a>
       <a href="#plan"><b>Plan y por hacer</b><span>Billetes, entradas, apps, dinero y vuestra lista</span><em class="badge-n" id="badgePend" hidden></em></a>
     </div>
@@ -961,6 +976,18 @@ body.landing .tnmarca{min-height:40px}
     <div class="trmapa rv"><svg id="trsvg" role="img" aria-label="Mapa de los trayectos del viaje"></svg>
       <div class="trley"><span><i class="lgline" style="border-top:5px solid var(--brand)"></i> Tren</span><span><i class="lgline" style="border-top:4px dashed var(--brand)"></i> Avión</span><span><i class="lgline" style="border-top:3px dotted var(--brand)"></i> Coche</span></div></div>
     <div class="trlist rv" id="trlist"></div>
+  </div>
+</section>
+
+<section id="historia" data-landing="historia">
+  <div class="wrap">
+    <div class="narrow stack">
+      <div class="eyebrow">Para entender lo que veréis</div>
+      <h2>Historia de China en 20 hitos</h2>
+      <p class="lede">Del Hombre de Pekín a los trenes de alta velocidad, contado para que cada templo, cada muralla y cada barrio del viaje se entiendan en su contexto. Cada hito dice dónde se ve en la ruta, y los que la investigación mantiene abiertos llevan un aviso.</p>
+    </div>
+    <div class="hfil" id="hFil" role="tablist" aria-label="Épocas"></div>
+    <ol class="hlist" id="hList"></ol>
   </div>
 </section>
 
@@ -1126,6 +1153,7 @@ function slug(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u030
 var ICOCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 /*__SEASONS__*/
 /*__PLACES__*/
+/*__HISTORIA__*/
 
 /* ---------- mapa propio: contorno, tramos por día y sincronía ---------- */
 var MAPA=/*__MAPDATA__*/{};
@@ -2248,6 +2276,21 @@ document.addEventListener('keydown',function(e){var t=e.target;if(t&&t.tagName==
   if('scrollRestoration' in history)history.scrollRestoration='manual';
   mq.addEventListener('change',modo); modo();
   addEventListener('load',function(){if(enModo())ve(location.hash,false)});
+})();
+
+/* ---------- historia en 20 hitos ---------- */
+(function(){
+  var L=document.getElementById('hList'), F=document.getElementById('hFil'); if(!L||typeof HISTORIA==='undefined')return;
+  var grupos=['Todos'].concat(HISTORIA.map(function(h){return h.g}).filter(function(g,i,a){return a.indexOf(g)===i}));
+  function pinta(g){
+    L.innerHTML=HISTORIA.filter(function(h){return g==='Todos'||h.g===g}).map(function(h){
+      return '<li><div class="hg">'+h.g+'</div><div class="hf">'+h.f+'</div><h3>'+h.t+'</h3><p>'+h.x+'</p><div class="hd"><b>En el viaje:</b> '+h.d+'</div>'+(h.a?'<div class="ha"><b>Abierto:</b> '+h.a+'</div>':'')+'</li>';
+    }).join('');
+    [].forEach.call(F.children,function(b){b.setAttribute('aria-selected',b.textContent===g?'true':'false')});
+  }
+  F.innerHTML=grupos.map(function(g){return '<button type="button" role="tab">'+g+'</button>'}).join('');
+  [].forEach.call(F.children,function(b){b.onclick=function(){pinta(b.textContent)}});
+  pinta('Todos');
 })();
 </script>
 </body>

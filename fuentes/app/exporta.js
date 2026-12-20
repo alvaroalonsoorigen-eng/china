@@ -8,6 +8,7 @@ const ROUTES = new Function(lee("routes.js") + ";return ROUTES")();
 const TIPS = new Function(lee("routes.js") + ";return TIPS")();
 const SEASONS = new Function(lee("seasons.js") + ";return SEASONS")();
 const PLACES = new Function(lee("places.js") + ";return PLACES")();
+const HISTORIA = new Function(lee("historia.js") + ";return HISTORIA")();
 const tpl = lee("plantilla-svg.html");
 
 const slug = t => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
@@ -86,7 +87,7 @@ const viaje = {
   portada: { foto: SEASONS.ago.hero, alt: SEASONS.ago.heroAlt, titulo: SEASONS.ago.title, etiquetas: SEASONS.ago.pills },
   resumen: R.ago.pitch || R.pitch, si: S.yes || R.yes, no: S.no || R.no, notaTrenes: S.trenesNota,
   vuelos: { tabla: SEASONS.ago.winTable, nota: SEASONS.ago.winNote },
-  dias, tareas, reservas, tarjetas, jetlag, extra, sitios, consejos
+  dias, tareas, reservas, tarjetas, jetlag, extra, sitios, consejos, historia: HISTORIA
 };
 fs.mkdirSync(path.join(__dirname, "contenido"), { recursive: true });
 fs.writeFileSync(path.join(__dirname, "contenido", "viaje.json"), JSON.stringify(viaje, null, 1));
