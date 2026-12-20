@@ -179,6 +179,8 @@ los `r:[...]` de `places.js`, `seasons.js` y los textos de la plantilla.
 
 ## 6 bis. Base de datos, vídeos y lo aprendido del viaje real
 
+- **Desde el 20 de diciembre de 2026, sin clave ni invitación**: guía y app leen y guardan a través de un servicio de Cloudflare Workers (`fuentes/servicio-publico/worker.js`, cuenta de Álvaro, dirección https://china27-datos.servicio-publico.workers.dev/). La clave de GitHub vive en el servicio como secreto `GH_TOKEN` y solo toca `estado.json` de `china-datos`. Valida el formato, rechaza campos extraños y no deja desmarcar más de 25 casillas de golpe. Si el servicio no responde (bloqueos de LaLiga en España, red de China), se lee directo de GitHub y los cambios esperan en el móvil. Redesplegar: `cd fuentes/servicio-publico && npx wrangler@4 deploy`.
+
 - **Base de datos en GitHub**: desde el 20 de diciembre de 2026, `estado.json` en el repositorio aparte
   `alvaroalonsoorigen-eng/china-datos` (rama `main`), para que una clave filtrada no pueda tocar la web.
   Los demás no tienen cuenta: entran con un **enlace de invitación** (`#invita=…`, la clave va tras el #)

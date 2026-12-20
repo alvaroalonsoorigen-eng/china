@@ -122,20 +122,21 @@ function ponReserva(id, campos) {
 
 /* ================= sincronía: GitHub o Cloudflare ================= */
 var SYNC = (function () {
-  var REPO = 'alvaroalonsoorigen-eng/china-datos', API = 'https://api.github.com/repos/' + REPO + '/contents/estado.json', RAMA = 'main';
+  var REPO = 'alvaroalonsoorigen-eng/china-datos', API = 'https://china27-datos.servicio-publico.workers.dev/', RAMA = 'main', GHAPI = 'https://api.github.com/repos/' + REPO + '/contents/estado.json';
   var ocupado = false, ultimo = '', msg = '';
   function dec(b) { return decodeURIComponent(escape(atob(b.replace(/\n/g, '')))); }
   function enc(t) { return btoa(unescape(encodeURIComponent(t))); }
   function hora() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-  function gh() { var h = { Accept: 'application/vnd.github+json' }; if (ST.conf.token) h.Authorization = 'Bearer ' + ST.conf.token; return h; }
+  function gh() { return {}; }
   /* lee: devuelve {estado, sha|version} */
   function lee() {
     if (ST.conf.backend === 'cf' && ST.conf.url && ST.conf.codigo)
       return fetch(ST.conf.url.replace(/\/$/, '') + '/estado', { headers: { 'X-Viaje': ST.conf.codigo }, cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
         .then(function (j) { return { e: j.estado || { version: 1, checks: {}, pendientes: [], tips: [] }, v: j.version || 0 }; });
-    return fetch(API + '?ref=' + RAMA + '&t=' + Date.now(), { headers: gh(), cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+    var j1 = function (r) { if (!r.ok) throw r.status; return r.json(); };
+    return fetch(API + '?t=' + Date.now(), { cache: 'no-store' }).then(j1)
+      .catch(function () { return fetch(GHAPI + '?ref=' + RAMA + '&t=' + Date.now(), { cache: 'no-store' }).then(j1); })
       .then(function (j) { return { e: JSON.parse(dec(j.content)), v: j.sha }; });
   }
   function escribe(e, v, n) {
@@ -146,7 +147,7 @@ var SYNC = (function () {
       body: JSON.stringify({ message: 'Viaje: ' + n + ' cambios' + (ST.conf.quien ? ' de ' + ST.conf.quien : ''), content: enc(JSON.stringify(e, null, 1)), sha: v, branch: RAMA }) })
       .then(function (r) { if (!r.ok) throw r.status; });
   }
-  function puedeEscribir() { return ST.conf.backend === 'cf' ? !!(ST.conf.url && ST.conf.codigo) : !!ST.conf.token; }
+  function puedeEscribir() { return ST.conf.backend === 'cf' ? !!(ST.conf.url && ST.conf.codigo) : true; }
   function carga() {
     return lee().then(function (x) {
       ST.base = x.e;
@@ -178,14 +179,14 @@ var SYNC = (function () {
       .catch(function (e) {
         ocupado = false;
         if ((e === 409 || e === 422) && !reintento) { setTimeout(function () { sube(true); }, 700); return; }
-        msg = (e === 401 || e === 403) ? 'La clave no vale o no tiene permiso de escritura' : 'Sin conexión con el servidor: se subirá luego';
+        msg = (e === 422) ? 'Ese cambio no se ha podido guardar' : 'Sin conexión: se guardará en cuanto haya red';
         pintaSync(); setTimeout(sube, 30000);
       });
   }
   function texto() {
     var pend = ST.cola.filter(function (o) { return o.t !== 'r'; }).length, resLoc = ST.cola.some(function (o) { return o.t === 'r'; }) && !CIF.clave;
     if (msg) { var m = msg; msg = ''; return [m, 'err']; }
-    if (!puedeEscribir()) return ['Solo en este móvil: falta abrir el enlace de invitación', ''];
+    if (!puedeEscribir()) return ['Solo en este móvil', ''];
     if (pend) return ['Pendiente de subir: ' + pend + ' cambios', ''];
     if (resLoc) return ['Sincronizado. Las reservas, solo en este móvil: falta la frase del viaje', ''];
     return ['Sincronizado' + (ultimo ? ' a las ' + ultimo : ''), 'ok'];
@@ -523,8 +524,8 @@ function ajustesHTML() {
   return '<div class="sec"><h2>Ajustes y datos compartidos</h2><div class="card"><div class="offst sm"></div><div class="row" style="margin-top:12px;flex-wrap:wrap"><b>Sincronía</b><span id="syncTxt" class="chip"></span></div>' +
     '<label class="f" for="aQuien">Vuestro nombre</label><input type="text" id="aQuien" value="' + esc(c.quien || '') + '">' +
     '<label class="f" for="aCambio">Yuanes por euro, para el presupuesto</label><input type="number" step="0.01" id="aCambio" value="' + esc(c.cambio || 8.2) + '">' +
-    '<details class="blk" style="margin-top:14px"><summary>Emparejar los dos móviles</summary><div>' +
-    '<p class="sm">Lo configura uno solo, una vez. Después se genera un enlace de invitación y el otro solo tiene que abrirlo. El enlace contiene la clave: mandadlo solo entre vosotros.</p>' +
+    '<details class="blk" style="margin-top:14px"><summary>Ajustes avanzados</summary><div>' +
+    '<p class="sm">No hace falta tocar nada: lo que marcáis ya se guarda para todos los que tengan el enlace de la web. Esto es solo para cambiar el servicio de datos.</p>' +
     '<label class="f" for="aBack">Dónde se guarda</label><select id="aBack"><option value="gh">GitHub (repositorio china-datos)</option><option value="cf">Servicio propio en Cloudflare</option></select>' +
     '<div id="aGh"><label class="f" for="aTok">Clave de GitHub (fine-grained, solo el repositorio china-datos, Contents: read and write)</label><input type="password" id="aTok" autocomplete="off" placeholder="' + (c.token ? 'Guardada. Escribid otra para cambiarla' : 'github_pat_…') + '"></div>' +
     '<div id="aCf"><label class="f" for="aUrl">Dirección del servicio</label><input type="url" id="aUrl" value="' + esc(c.url || '') + '" placeholder="https://china27.<cuenta>.workers.dev"><label class="f" for="aCod">Código del viaje</label><input type="password" id="aCod" autocomplete="off" placeholder="' + (c.codigo ? 'Guardado' : 'El que dé el servicio al crearlo') + '"></div>' +

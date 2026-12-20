@@ -1088,10 +1088,10 @@ body.landing .tnmarca{min-height:40px}
     <div class="sync rv" id="sync">
       <div class="syncst"><i id="syncDot"></i><span id="syncTxt">Comprobando…</span></div>
       <details><summary>Guardar para todos</summary>
-        <p><b>¿Te han pasado un enlace de invitación?</b> Ábrelo una vez en tu móvil y listo: lo que marques o añadas se guarda para todos. No hace falta cuenta de nada.</p>
-        <p class="sm mute">Solo para quien organiza, una vez: en GitHub, Settings, Developer settings, Fine-grained tokens, una clave con acceso solo al repositorio <b>china-datos</b> y permiso Contents de lectura y escritura, con caducidad después del viaje. Pégala aquí, guarda y pulsa «Copiar enlace de invitación» para mandarlo por WhatsApp.</p>
-        <div class="vrow"><input id="tokIn" type="password" placeholder="Clave de GitHub (github_pat_…)" autocomplete="off"><input id="quienIn" placeholder="Vuestro nombre (opcional)"></div>
-        <div class="vrow"><button type="button" class="btn" id="tokSave">Guardar clave</button><button type="button" class="btn ghost" id="tokDel">Olvidar clave</button><button type="button" class="btn" id="tokInv">Copiar enlace de invitación</button></div>
+        <p><b>Todo lo que marquéis o añadáis se guarda para todos</b> los que tengan el enlace de la web. Sin cuenta, sin clave y sin invitaciones: basta con abrir la web.</p>
+        <p class="sm mute">Si no hay conexión, los cambios se quedan en el móvil y se guardan solos al volver la red. Poned vuestro nombre para que se sepa quién marcó cada cosa.</p>
+        <div class="vrow"><input id="tokIn" type="hidden"><input id="quienIn" placeholder="Tu nombre (opcional)"></div>
+        <div class="vrow"><button type="button" class="btn" id="tokSave">Guardar nombre</button><button type="button" id="tokDel" hidden></button><button type="button" id="tokInv" hidden></button></div>
         <p class="sm mute">Sin clave, la guía funciona igual y los checks se guardan solo en este móvil hasta que la pongáis.</p>
       </details>
     </div>
@@ -1949,7 +1949,8 @@ setSeason('ago');
    cada uno pega en su móvil y se queda en su navegador. Sin clave o sin conexión, los
    cambios se guardan en una cola local y se suben cuando se pueda. */
 (function(){
-  var REPO='alvaroalonsoorigen-eng/china-datos', RAMA='main', API='https://api.github.com/repos/'+REPO+'/contents/estado.json';
+  var REPO='alvaroalonsoorigen-eng/china-datos', RAMA='main', API='https://china27-datos.servicio-publico.workers.dev/', GHAPI='https://api.github.com/repos/'+REPO+'/contents/estado.json';
+  function leeRemoto(){return fetch(API+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).catch(function(){return fetch(GHAPI+'?ref='+RAMA+'&t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()})})}
   var LS={est:'china27-estado',cola:'china27-cola',tok:'china27-token',quien:'china27-quien'};
   function lee(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
   function pon(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -1977,24 +1978,21 @@ setSeason('ago');
   function estado(){return cola.reduce(aplica,base)}
   function estadoTxt(t,cl){var d=document.getElementById('syncDot'),x=document.getElementById('syncTxt');if(d)d.className=cl||'';if(x)x.textContent=t}
   function resumen(){
-    if(!tok()){estadoTxt(cola.length?'Sin clave: '+cola.length+' cambios guardados solo en este móvil':'Sin clave: los checks se guardan solo en este móvil','');return}
     if(cola.length){estadoTxt('Pendiente de subir: '+cola.length+' cambios','');return}
-    estadoTxt('Sincronizado con GitHub'+(ultimo?' a las '+ultimo:''),'ok');
+    estadoTxt('Guardado para todos'+(ultimo?' a las '+ultimo:''),'ok');
   }
   function hora(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
-  function cabeceras(){var h={'Accept':'application/vnd.github+json'};if(tok())h.Authorization='Bearer '+tok();return h}
+  function cabeceras(){return {}}
   function carga(){
-    return fetch(API+'?ref='+RAMA+'&t='+Date.now(),{headers:cabeceras(),cache:'no-store'})
-      .then(function(r){if(!r.ok)throw r.status;return r.json()})
+    return leeRemoto()
       .then(function(j){base=JSON.parse(dec(j.content));pon(LS.est,base);ultimo=hora();pinta();resumen();return j.sha})
       .catch(function(){resumen()});
   }
   function sube(reintento){
-    if(ocupado||!cola.length||!tok())return resumen();
+    if(ocupado||!cola.length)return resumen();
     ocupado=true; estadoTxt('Guardando…','');
     var enviada=cola.slice();
-    fetch(API+'?ref='+RAMA+'&t='+Date.now(),{headers:cabeceras(),cache:'no-store'})
-      .then(function(r){if(!r.ok)throw r.status;return r.json()})
+    leeRemoto()
       .then(function(j){
         var remoto=JSON.parse(dec(j.content)), nuevo=enviada.reduce(aplica,remoto);
         var quien=''; try{quien=localStorage.getItem(LS.quien)||''}catch(e){}
@@ -2005,7 +2003,7 @@ setSeason('ago');
       .then(function(){ocupado=false;pinta();resumen();if(cola.length)setTimeout(sube,800)})
       .catch(function(e){ocupado=false;
         if((e===409||e===422)&&!reintento){setTimeout(function(){sube(true)},700);return}
-        estadoTxt(e===401||e===403?'La clave no vale o no tiene permiso de escritura':'Sin conexión con GitHub: se subirá luego','err');
+        estadoTxt(e===422?'Ese cambio no se ha podido guardar':'Sin conexión: se guardará en cuanto haya red','err');
         setTimeout(sube,30000)});
   }
   function op(o){cola.push(o);pon(LS.cola,cola);pinta();sube()}
