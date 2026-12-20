@@ -780,6 +780,15 @@ body.landing .diasel button[aria-current="true"].hecho::after{background:#fff}
 @media(max-width:560px){.seasonbar .now .nlarga{display:none}}
 .rutaChips a small{font-size:.75rem!important}
 .day a[href*="trip.com"],.routeextra a[href*="trip.com"]{display:inline-block;padding:6px 0}
+.hero .hfacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;color:rgba(255,255,255,.92);font-size:.92rem}
+.hero .hfacts b{color:#fff;font-weight:700}
+.hero .hcta{display:inline-flex;align-items:center;margin-top:18px;background:#fff;color:#C53026;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.hero .hcta:hover{background:#FBEFD9}
+@media(max-width:560px){.hero .hfacts{flex-direction:column;font-size:.85rem;gap:3px}.hero .hcta{padding:10px 18px;font-size:.95rem}}
+.chip-main{min-height:44px}
+@media(max-width:560px){.chip-main .cm-nom{display:none}}
+@media(max-width:999px){.day a[href*="trip.com"],.routeextra a[href*="trip.com"]{padding:12px 0;margin:-6px 0}}
+body.landing .tnmarca{min-height:40px}
 </style>
 </head>
 <body>
@@ -816,6 +825,8 @@ body.landing .diasel button[aria-current="true"].hecho::after{background:#fff}
     <div class="eyebrow" style="color:rgba(255,255,255,.8)">Plan de viaje · dos personas</div>
     <h1 id="heroTitle">China, del desierto al futuro</h1>
     <div class="meta" id="heroPills"></div>
+    <div class="hfacts"><span><b>Ida:</b> sáb 31 de julio, Madrid 01:50 (salís el viernes 30 por la noche)</span><span><b>Vuelta:</b> lunes 16 de agosto, Barcelona 07:55</span><span><b>Temporada:</b> verano, calor y lluvias</span></div>
+    <a class="hcta" href="#rutas">Ver el viaje día a día</a>
   </div>
 </header>
 
@@ -2483,9 +2494,11 @@ ago:{
  alertP:"Las <b>vacaciones escolares chinas</b> duran todo el mes, así que no hay ventana limpia: las colas se esquivan madrugando y comprando cada entrada y cada tren en el minuto en que se abre la venta. Los trenes salen <b>15 días antes</b>: el primero del viaje, hacia el 2 de agosto, se compra hacia el 18 de julio.",
  winTitle:"Los vuelos elegidos, por comprar",
  winLede:"Air China, directo en los dos sentidos, Economy Standard. Son los que queremos por horario y todavía no están comprados.",
- winTable:'<div class="fcards"><div class="fcard sel"><div class="fhead"><div><div class="flab">La elegida</div><h3>Air China</h3><div class="fesc">Directo en los dos sentidos</div></div><div class="fprice"><b>1.041 €</b><span>por persona</span></div></div><div class="fleg"><span class="fk">Ida</span><div class="fp"><b>01:50</b><span>Madrid</span><small>sáb 31 jul · T1</small></div><span class="fmid">Directo, 11 h</span><div class="fp r"><b>18:50</b><span>Pekín</span><small>sáb 31 jul · T3</small></div></div><div class="fleg"><span class="fk">Vuelta</span><div class="fp"><b>00:40</b><span>Pudong</span><small>lun 16 ago · T2</small></div><span class="fmid">Directo, 13 h 15</span><div class="fp r"><b>07:55</b><span>Barcelona</span><small>lun 16 ago · T1</small></div></div><div class="fchips"><span class="fchip">Encaja con el plan</span><span class="fchip">Sin escalas</span><span class="fchip warn">La más cara</span></div><p class="fnote">Sale la noche del domingo 15. Al elegirla, el 6 de diciembre, costaba 1.045,71 €.</p></div><div class="fcard"><div class="fhead"><div><div class="flab">Mejor precio</div><h3>Air China y SWISS</h3><div class="fesc">Vuelta con escala en Zúrich</div></div><div class="fprice"><b>950 €</b><span>por persona</span></div></div><div class="fleg"><span class="fk">Ida</span><div class="fp"><b>01:50</b><span>Madrid</span><small>sáb 31 jul · T1</small></div><span class="fmid">Directo, 11 h</span><div class="fp r"><b>18:50</b><span>Pekín</span><small>sáb 31 jul · T3</small></div></div><div class="fleg"><span class="fk">Vuelta</span><div class="fp"><b>08:20</b><span>Pudong</span><small>lun 16 ago</small></div><span class="fmid">1 h 15 en Zúrich</span><div class="fp r"><b>19:15</b><span>Barcelona</span><small>lun 16 ago</small></div></div><div class="fchips"><span class="fchip">Ahorra 91 €</span><span class="fchip warn">Una noche más de hotel</span></div><p class="fnote">Vuelta de 16 h 55, unas 3 h 40 más que la directa.</p></div><div class="fcard"><div class="fhead"><div><div class="flab">Alternativa</div><h3>Air China y Lufthansa</h3><div class="fesc">Vuelta con escala en Fráncfort</div></div><div class="fprice"><b>976 €</b><span>por persona</span></div></div><div class="fleg"><span class="fk">Ida</span><div class="fp"><b>01:50</b><span>Madrid</span><small>sáb 31 jul · T1</small></div><span class="fmid">Directo, 11 h</span><div class="fp r"><b>18:50</b><span>Pekín</span><small>sáb 31 jul · T3</small></div></div><div class="fleg"><span class="fk">Vuelta</span><div class="fp"><b>10:55</b><span>Pudong</span><small>lun 16 ago</small></div><span class="fmid">2 h 30 en Fráncfort</span><div class="fp r"><b>23:05</b><span>Barcelona</span><small>lun 16 ago</small></div></div><div class="fchips"><span class="fchip">Ahorra 65 €</span><span class="fchip">Mañana libre en Shanghái</span><span class="fchip warn">Una noche más de hotel</span></div><p class="fnote">Vuelta de 18 h 10, casi 5 h más que la directa.</p></div></div>',
+ winTable:'<div class="fcards"><div class="fcard sel"><div class="fhead"><div><div class="flab">La elegida</div><h3>Air China</h3><div class="fesc">Directo en los dos sentidos</div></div><div class="fprice"><b>1.041 €</b><span>por persona</span></div></div><div class="fleg"><span class="fk">Ida</span><div class="fp"><b>01:50</b><span>Madrid</span><small>sáb 31 jul · T1</small></div><span class="fmid">Directo, 11 h</span><div class="fp r"><b>18:50</b><span>Pekín</span><small>sáb 31 jul · T3</small></div></div><div class="fleg"><span class="fk">Vuelta</span><div class="fp"><b>00:40</b><span>Pudong</span><small>lun 16 ago · T2</small></div><span class="fmid">Directo, 13 h 15</span><div class="fp r"><b>07:55</b><span>Barcelona</span><small>lun 16 ago · T1</small></div></div><div class="fchips"><span class="fchip">Encaja con el plan</span><span class="fchip">Sin escalas</span><span class="fchip warn">La más cara</span></div><p class="fnote">Precio en Kayak el 20 de diciembre de 2026. Sale la noche del domingo 15. Cuando la elegisteis, el 6 de diciembre, costaba 1.045,71 €.</p></div><div class="fcard"><div class="fhead"><div><div class="flab">Mejor precio</div><h3>Air China y SWISS</h3><div class="fesc">Vuelta con escala en Zúrich</div></div><div class="fprice"><b>950 €</b><span>por persona</span></div></div><div class="fleg"><span class="fk">Ida</span><div class="fp"><b>01:50</b><span>Madrid</span><small>sáb 31 jul · T1</small></div><span class="fmid">Directo, 11 h</span><div class="fp r"><b>18:50</b><span>Pekín</span><small>sáb 31 jul · T3</small></div></div><div class="fleg"><span class="fk">Vuelta</span><div class="fp"><b>08:20</b><span>Pudong</span><small>lun 16 ago</small></div><span class="fmid">1 h 15 en Zúrich</span><div class="fp r"><b>19:15</b><span>Barcelona</span><small>lun 16 ago</small></div></div><div class="fchips"><span class="fchip">Ahorra 91 €</span><span class="fchip warn">Una noche más de hotel</span></div><p class="fnote">Vuelta de 16 h 55, unas 3 h 40 más que la directa.</p></div><div class="fcard"><div class="fhead"><div><div class="flab">Alternativa</div><h3>Air China y Lufthansa</h3><div class="fesc">Vuelta con escala en Fráncfort</div></div><div class="fprice"><b>976 €</b><span>por persona</span></div></div><div class="fleg"><span class="fk">Ida</span><div class="fp"><b>01:50</b><span>Madrid</span><small>sáb 31 jul · T1</small></div><span class="fmid">Directo, 11 h</span><div class="fp r"><b>18:50</b><span>Pekín</span><small>sáb 31 jul · T3</small></div></div><div class="fleg"><span class="fk">Vuelta</span><div class="fp"><b>10:55</b><span>Pudong</span><small>lun 16 ago</small></div><span class="fmid">2 h 30 en Fráncfort</span><div class="fp r"><b>23:05</b><span>Barcelona</span><small>lun 16 ago</small></div></div><div class="fchips"><span class="fchip">Ahorra 65 €</span><span class="fchip">Mañana libre en Shanghái</span><span class="fchip warn">Una noche más de hotel</span></div><p class="fnote">Vuelta de 18 h 10, casi 5 h más que la directa.</p></div></div>',
  winNote:"Precios por persona en Kayak el 20 de diciembre de 2026. Las tres opciones comparten la ida directa. No hay otra combinación directa en los dos sentidos más barata. Los precios cambian a diario: revisadlos antes de comprar.",
- winCards:'<div class="card"><div class="eyebrow">Llegada</div><h3 style="margin:10px 0 8px">Primera noche en Pekín</h3><p>Aterrizaje a las 18:50 en la terminal 3. El Airport Express lleva a Dongzhimen en unos 20 minutos y desde ahí metro o Didi al hotel. Primera noche solo para dormir: el viaje de verdad empieza el domingo 1 de agosto.</p></div>'+
+ winCards:'<div class="card"><div class="eyebrow">Ojo con la fecha</div><h3 style="margin:10px 0 8px">Se sale la noche del viernes 30</h3><p>El billete dice sábado 31 de julio, pero el avión despega a la 01:50: hay que estar en Barajas, terminal 1, la noche del <b>viernes 30</b>, hacia las 22:50 (tres horas antes en un vuelo internacional). Con el de vuelta pasa lo mismo: dice lunes 16, pero se sale de Pudong la noche del domingo 15.</p></div>'+
+  '<div class="card"><div class="eyebrow">Desde Zaragoza</div><h3 style="margin:10px 0 8px">AVE a Madrid y vuelta por Barcelona</h3><p><b>Ida:</b> AVE de la tarde del viernes 30 de Zaragoza Delicias a Madrid Atocha (1 h 15 a 1 h 30) y de allí a Barajas T1 en Cercanías o taxi. Mejor uno que llegue a Atocha con margen, no el último.<br><br><b>Vuelta:</b> se aterriza en El Prat T1 a las 07:55 del lunes 16, festivo en Aragón. Aerobús o taxi a Barcelona Sants y AVE a Zaragoza (1 h 30). Comprad un tren de media mañana, no el primero, por si el vuelo se retrasa.</p></div>'+
+  '<div class="card"><div class="eyebrow">Llegada</div><h3 style="margin:10px 0 8px">Primera noche en Pekín</h3><p>Aterrizaje a las 18:50 en la terminal 3. El Airport Express lleva a Dongzhimen en unos 20 minutos y desde ahí metro o Didi al hotel. Primera noche solo para dormir: el viaje de verdad empieza el domingo 1 de agosto.</p></div>'+
   '<div class="card"><div class="eyebrow">Salida</div><h3 style="margin:10px 0 8px">El domingo 15 cuenta entero</h3><p>El vuelo sale a las 00:40 del lunes 16, así que el domingo 15 es un día completo en Shanghái con check-out tardío o consigna. Pudong está a una hora larga en metro desde el centro, o a 8 minutos en Maglev desde Longyang Road (deja de circular hacia las 21:40): a las 21:30 conviene estar ya en el aeropuerto.</p></div>',
  check:[
   ["Ahora","Comprar los vuelos","Madrid a Pekín el sábado 31 de julio y Shanghái a Barcelona el lunes 16 de agosto a las 00:40, con Air China."],
@@ -2930,7 +2943,7 @@ function marcaMapa(dia,titulo){
   var curR=ROUTES.filter(function(r){return r.id===current})[0];
   mbDay.textContent=dia>0?('Día '+(dia<10?'0':'')+dia):(curR&&curR.main?'Ruta elegida':('Ruta '+current));
   mbTxt.textContent=dia>0&&titulo?titulo:(SEASONS[SEASON].label.toLowerCase()==='mayo'?
-    'Itinerario de mayo, '+total+' días':'Itinerario de agosto, '+total+' días');
+    'Mayo, '+total+' días':'Agosto, '+total+' días');
   mbProg.style.width=(dia>0?(dia/total*100):0)+'%';
 }
 
@@ -3010,7 +3023,7 @@ var otherRoutes = ROUTES.filter(function(r){return !r.main});
 var btnMain = el('button', 'chip chip-main',
   '<span class="sw" style="background:'+mainRoute.hex+'"></span>'+
   '<span class="chip-star">★</span>'+
-  '<span><b>Ruta elegida</b> · '+mainRoute.name+'</span>');
+  '<span><b>Ruta elegida</b><span class="cm-nom"> · '+mainRoute.name+'</span></span>');
 btnMain.id = 'btnMainRoute';
 btnMain.setAttribute('aria-pressed', current===mainRoute.id ? 'true' : 'false');
 btnMain.onclick = function(){
@@ -3487,7 +3500,8 @@ setSeason('ago');
     else html+='<ul>'+items.slice(0,3).map(function(x){
       var d=Math.round((x.f-hoy)/864e5), cl='cd', et;
       if(x.f.getFullYear()<2001){et='Ahora';cl+=' ya'}else if(d<0){et='Atrasado';cl+=' ya'}else if(d===0){et='Hoy';cl+=' hoy'}else{et=d+'<small>'+(d===1?'día':'días')+'</small>'}
-      return '<li><div class="'+cl+'">'+et+'</div><a href="#plan" style="text-decoration:none;color:inherit"><b>'+x.c[1]+'</b><span>'+x.c[0]+'</span></a></li>';
+      var sub=(x.f.getFullYear()<2001)?String(x.c[2]||'').replace(/<[^>]+>/g,''):x.c[0]; if(sub.length>95)sub=sub.slice(0,92).replace(/\s+\S*$/,'')+'…';
+      return '<li><div class="'+cl+'">'+et+'</div><a href="#plan" style="text-decoration:none;color:inherit"><b>'+x.c[1]+'</b><span>'+sub+'</span></a></li>';
     }).join('')+'</ul>';
     caja.innerHTML=html;
     var pend=items.length+(e.pendientes||[]).length, b=document.getElementById('badgePend');

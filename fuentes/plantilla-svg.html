@@ -780,6 +780,15 @@ body.landing .diasel button[aria-current="true"].hecho::after{background:#fff}
 @media(max-width:560px){.seasonbar .now .nlarga{display:none}}
 .rutaChips a small{font-size:.75rem!important}
 .day a[href*="trip.com"],.routeextra a[href*="trip.com"]{display:inline-block;padding:6px 0}
+.hero .hfacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;color:rgba(255,255,255,.92);font-size:.92rem}
+.hero .hfacts b{color:#fff;font-weight:700}
+.hero .hcta{display:inline-flex;align-items:center;margin-top:18px;background:#fff;color:#C53026;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.hero .hcta:hover{background:#FBEFD9}
+@media(max-width:560px){.hero .hfacts{flex-direction:column;font-size:.85rem;gap:3px}.hero .hcta{padding:10px 18px;font-size:.95rem}}
+.chip-main{min-height:44px}
+@media(max-width:560px){.chip-main .cm-nom{display:none}}
+@media(max-width:999px){.day a[href*="trip.com"],.routeextra a[href*="trip.com"]{padding:12px 0;margin:-6px 0}}
+body.landing .tnmarca{min-height:40px}
 </style>
 </head>
 <body>
@@ -816,6 +825,8 @@ body.landing .diasel button[aria-current="true"].hecho::after{background:#fff}
     <div class="eyebrow" style="color:rgba(255,255,255,.8)">Plan de viaje · dos personas</div>
     <h1 id="heroTitle">China, del desierto al futuro</h1>
     <div class="meta" id="heroPills"></div>
+    <div class="hfacts"><span><b>Ida:</b> sáb 31 de julio, Madrid 01:50 (salís el viernes 30 por la noche)</span><span><b>Vuelta:</b> lunes 16 de agosto, Barcelona 07:55</span><span><b>Temporada:</b> verano, calor y lluvias</span></div>
+    <a class="hcta" href="#rutas">Ver el viaje día a día</a>
   </div>
 </header>
 
@@ -1424,7 +1435,7 @@ function marcaMapa(dia,titulo){
   var curR=ROUTES.filter(function(r){return r.id===current})[0];
   mbDay.textContent=dia>0?('Día '+(dia<10?'0':'')+dia):(curR&&curR.main?'Ruta elegida':('Ruta '+current));
   mbTxt.textContent=dia>0&&titulo?titulo:(SEASONS[SEASON].label.toLowerCase()==='mayo'?
-    'Itinerario de mayo, '+total+' días':'Itinerario de agosto, '+total+' días');
+    'Mayo, '+total+' días':'Agosto, '+total+' días');
   mbProg.style.width=(dia>0?(dia/total*100):0)+'%';
 }
 
@@ -1504,7 +1515,7 @@ var otherRoutes = ROUTES.filter(function(r){return !r.main});
 var btnMain = el('button', 'chip chip-main',
   '<span class="sw" style="background:'+mainRoute.hex+'"></span>'+
   '<span class="chip-star">★</span>'+
-  '<span><b>Ruta elegida</b> · '+mainRoute.name+'</span>');
+  '<span><b>Ruta elegida</b><span class="cm-nom"> · '+mainRoute.name+'</span></span>');
 btnMain.id = 'btnMainRoute';
 btnMain.setAttribute('aria-pressed', current===mainRoute.id ? 'true' : 'false');
 btnMain.onclick = function(){
@@ -1981,7 +1992,8 @@ setSeason('ago');
     else html+='<ul>'+items.slice(0,3).map(function(x){
       var d=Math.round((x.f-hoy)/864e5), cl='cd', et;
       if(x.f.getFullYear()<2001){et='Ahora';cl+=' ya'}else if(d<0){et='Atrasado';cl+=' ya'}else if(d===0){et='Hoy';cl+=' hoy'}else{et=d+'<small>'+(d===1?'día':'días')+'</small>'}
-      return '<li><div class="'+cl+'">'+et+'</div><a href="#plan" style="text-decoration:none;color:inherit"><b>'+x.c[1]+'</b><span>'+x.c[0]+'</span></a></li>';
+      var sub=(x.f.getFullYear()<2001)?String(x.c[2]||'').replace(/<[^>]+>/g,''):x.c[0]; if(sub.length>95)sub=sub.slice(0,92).replace(/\s+\S*$/,'')+'…';
+      return '<li><div class="'+cl+'">'+et+'</div><a href="#plan" style="text-decoration:none;color:inherit"><b>'+x.c[1]+'</b><span>'+sub+'</span></a></li>';
     }).join('')+'</ul>';
     caja.innerHTML=html;
     var pend=items.length+(e.pendientes||[]).length, b=document.getElementById('badgePend');

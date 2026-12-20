@@ -348,7 +348,13 @@ PANT.hoy = function (m) {
     h += '<div class="hero"><video autoplay muted loop playsinline preload="none" poster="' + img(V.portada.foto, 'm') + '" src="hero_720.mp4" aria-hidden="true"></video>' +
       '<div class="in"><div class="eyebrow" style="color:#fff;opacity:.85">' + esc(V.ruta) + '</div><h1>' + esc(V.portada.titulo) + '</h1>' +
       '<div class="tags" style="margin-top:10px">' + V.portada.etiquetas.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div></div></div>';
-    if (falta > 0) h += '<div class="card row" style="margin-top:14px"><div class="big">' + falta + '</div><div><b>días para despegar</b><div class="sm muted">Madrid, sábado 31 de julio a la 01:50</div></div></div>';
+    if (falta > 0) {
+      var hechas0 = V.tareas.filter(function (t) { return check(t.id); }).length, pend0 = V.tareas.length - hechas0;
+      h += '<div class="stats"><div class="card"><b>' + falta + '</b><span>días para despegar</span></div><div class="card"><b>' + hechas0 + '/' + V.tareas.length + '</b><span>hechos</span></div><div class="card"><b>15</b><span>noches</span></div><div class="card"><b>8</b><span>ciudades</span></div></div>' +
+        '<p class="sm muted" style="margin-top:8px">Se sale de Madrid la noche del viernes 30 de julio: el avión despega el sábado 31 a la 01:50.</p>';
+      var m1 = (V.vuelos.tabla || '').match(/<div class="fcard sel">[\s\S]*?<p class="fnote">[\s\S]*?<\/p><\/div>/);
+      if (m1) h += '<div class="sec"><div class="row" style="justify-content:space-between"><h2>Vuelo</h2><a class="btn ghost sm" href="#guia">Ver alternativas</a></div>' + m1[0] + '</div>';
+    }
     else if (hoy.fecha > V.fin) h += '<div class="card" style="margin-top:14px"><b>Viaje terminado.</b> Aquí queda todo para recordarlo.</div>';
   }
   var pend = tareasPendientes(), hechas = V.tareas.filter(function (t) { return check(t.id); }).length;

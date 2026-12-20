@@ -212,3 +212,14 @@ details.blk>summary::after{flex-shrink:0}
 .top .logo{width:28px;height:28px;border-radius:8px;flex:none}
 .top .back:not([hidden])+.logo{display:none}
 nav.tabs .marca img{width:30px;height:30px;border-radius:9px;vertical-align:middle;margin-right:10px}
+
+/* fila de datos en Hoy */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.stats .card{padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit}
+.stats b{font-size:1.45rem;line-height:1.1}
+.stats span{font-size:.75rem;color:var(--mute);line-height:1.2}
+@media(max-width:360px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* revisión de usabilidad */
+.row:has(>.btn.sm){flex-wrap:wrap}
+.row>.btn.sm{flex:1 1 140px;white-space:normal}
+.tags a.chip{min-height:44px!important}
