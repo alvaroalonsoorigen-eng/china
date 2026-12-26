@@ -95,8 +95,12 @@
    ],
    "horario": [
     {
+     "hora": "Viernes 30",
+     "que": "AVE de la tarde de Zaragoza a Madrid y a la T1 de Barajas hacia las 22:30. El CA898 sale a las 01:50 del sábado: facturación online abierta 24 horas antes y mostrador de Air China desde unas tres horas antes."
+    },
+    {
      "hora": "18:50",
-     "que": "El Air China aterriza en la T3. Entre pasaporte y maletas, una hora. Taxi oficial desde la cola frente a la puerta 7 (24 h, unos 120 a 160 yuanes, exigid taxímetro y no aceptéis a nadie que os aborde dentro) o Airport Express hasta Dongzhimen. Llevad en el móvil el nombre y la dirección del hotel en chino para enseñarlos al taxista."
+     "que": "El CA898 de Air China aterriza en la T3. Entre pasaporte y maletas, una hora. Taxi oficial desde la cola frente a la puerta 7 (24 h, unos 120 a 160 yuanes, exigid taxímetro y no aceptéis a nadie que os aborde dentro) o Airport Express hasta Dongzhimen. Llevad en el móvil el nombre y la dirección del hotel en chino para enseñarlos al taxista."
     },
     {
      "hora": "Llegada",
@@ -1454,7 +1458,7 @@
     },
     {
      "hora": "21:30",
-     "que": "En Pudong T2. Vuelo de las 00:40 y a las 07:55 del lunes 16 en Barcelona, festivo en Aragón. Plan para la vuelta: dormid en el avión, a la llegada luz de tarde y a la cama no antes de las 23:00."
+     "que": "En Pudong T2. Vuelo CA839 de las 00:40 y a las 07:55 del lunes 16 en Barcelona T1, festivo en Aragón. AVE de Sants a Zaragoza a media mañana. Plan para la vuelta: dormid en el avión, a la llegada luz de tarde y a la cama no antes de las 23:00."
     }
    ],
    "movimiento": null,
