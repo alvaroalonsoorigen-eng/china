@@ -9,7 +9,7 @@ retomar el proyecto sin conocer su historia.
 ## 1. Qué es esto
 
 Un **documento de viaje** que compara **4 rutas** para dos semanas de agosto de 2027.
-**Los vuelos están elegidos pero NO comprados** (Air China, 1.045,71 euros por persona al elegirlos; 1.041 a 20 de diciembre de 2026): Madrid a Pekín el sábado 31
+**Los vuelos están comprados desde el 26 de diciembre de 2026** (Air China, CA898 de ida y CA839 de vuelta): Madrid a Pekín el sábado 31
 de julio a la 01:50, llegada a Pekín a las 18:50; Shanghái Pudong a Barcelona el lunes 16
 de agosto a las 00:40, llegada a las 07:55. Todas las rutas van de Pekín a Shanghái. Son
 dos hombres de 32 años, ritmo intenso, sin techo de presupuesto, que viven en Zaragoza.
@@ -350,7 +350,7 @@ hay que copiar `index.html`, sus acompañantes **y la carpeta `fuentes/`**, y `g
 
 ## 13. Contexto que no se ve en el código
 
-- **Vuelos elegidos, aún sin comprar** (aclarado por Álvaro el 20 de diciembre de 2026): entrada por Pekín el sábado 31 de julio de 2027 a las 18:50 y
+- **Vuelos comprados el 26 de diciembre de 2026** (CA898 y CA839, Air China): entrada por Pekín el sábado 31 de julio de 2027 a las 18:50 y
   salida desde Pudong a las 00:40 del lunes 16 de agosto. Confirmado en Kayak el 6 de
   diciembre de 2026: el directo Madrid 01:50 a Pekín 18:50 existe en el programa de 2027
   y la combinación costaba unos 1.048 euros por persona.
