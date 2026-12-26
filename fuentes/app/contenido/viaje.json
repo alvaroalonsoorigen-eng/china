@@ -1465,10 +1465,10 @@
  ],
  "tareas": [
   {
-   "id": "c:comprar-los-vuelos",
+   "id": "c:vuelos-comprados",
    "cuando": "Ahora",
-   "titulo": "Comprar los vuelos",
-   "texto": "Madrid a Pekín el sábado 31 de julio y Shanghái a Barcelona el lunes 16 de agosto a las 00:40, con Air China.",
+   "titulo": "Vuelos comprados",
+   "texto": "CA898 Madrid 01:50 a Pekín 18:50 el sábado 31 de julio y CA839 Shanghái Pudong 00:40 a Barcelona 07:55 el lunes 16 de agosto, con Air China. Comprados el 26 de diciembre de 2026.",
    "fecha": null
   },
   {
@@ -1625,7 +1625,8 @@
    "tipo": "vuelo",
    "fecha": "2027-07-31",
    "titulo": "Madrid a Pekín",
-   "detalle": "Air China, directo. MAD T1 01:50 a PEK T3 18:50"
+   "estado": "hecho",
+   "detalle": "Air China CA898, directo. MAD T1 01:50 a PEK T3 18:50"
   },
   {
    "id": "r:t0-aeropuerto-de-peki",
@@ -1722,7 +1723,8 @@
    "tipo": "vuelo",
    "fecha": "2027-08-16",
    "titulo": "Shanghái Pudong a Barcelona",
-   "detalle": "Air China. PVG T2 00:40 del lunes 16 a BCN T1 07:55"
+   "estado": "hecho",
+   "detalle": "Air China CA839, directo. PVG T2 00:40 del lunes 16 a BCN T1 07:55"
   },
   {
    "id": "r:h-pekin-2027-07-31",

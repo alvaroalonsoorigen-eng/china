@@ -1,7 +1,7 @@
 /* Service worker de la app: sirve todo desde lo guardado y lo refresca por detrás.
    La descarga completa la hace la página (con progreso) en la caché china27-app-<versión>.
-   Lo genera build_app.py; 5c2c96068d23 cambia con cada montaje. */
-var VERSION = '5c2c96068d23', CACHE = 'china27-app-' + VERSION;
+   Lo genera build_app.py; 7d0167f6a938 cambia con cada montaje. */
+var VERSION = '7d0167f6a938', CACHE = 'china27-app-' + VERSION;
 var BASICO = ['./', 'index.html', 'app.js?v=' + VERSION, 'app.css?v=' + VERSION, 'viaje.json', 'mapa-ruta.json', 'img/indice.json', 'manifest.webmanifest', 'dm-sans-latin.woff2'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BASICO); }).then(function () { return self.skipWaiting(); }));

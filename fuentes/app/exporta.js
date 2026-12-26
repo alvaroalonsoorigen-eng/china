@@ -53,10 +53,10 @@ const tareas = SEASONS.ago.check.map(c => ({ id: "c:" + slug(c[1]), cuando: c[0]
 const MES3 = { jul: 7, ago: 8 };
 const fechaTxt = t => { const m = String(t).match(/(\d+) (jul|ago)/); return m ? "2027-0" + MES3[m[2]] + "-" + ("0" + m[1]).slice(-2) : t; };
 const reservas = [
-  { id: "r:vuelo-ida", tipo: "vuelo", fecha: "2027-07-31", titulo: "Madrid a Pekín", detalle: "Air China, directo. MAD T1 01:50 a PEK T3 18:50" },
+  { id: "r:vuelo-ida", tipo: "vuelo", fecha: "2027-07-31", titulo: "Madrid a Pekín", estado: "hecho", detalle: "Air China CA898, directo. MAD T1 01:50 a PEK T3 18:50" },
   ...S.trenes.map((T, k) => ({ id: "r:t" + k + "-" + slug(T.de).slice(0, 18), tipo: T.modo === "avion" ? "vuelo" : (T.modo === "tren" ? "tren" : "traslado"),
     fecha: fechaTxt(T.d), titulo: T.de + " a " + T.a, detalle: T.tren + ". " + T.hora + " (" + T.dur + "). " + T.plaza, venta: T.venta, planb: T.alt || "", url: T.url || "" })),
-  { id: "r:vuelo-vuelta", tipo: "vuelo", fecha: "2027-08-16", titulo: "Shanghái Pudong a Barcelona", detalle: "Air China. PVG T2 00:40 del lunes 16 a BCN T1 07:55" }
+  { id: "r:vuelo-vuelta", tipo: "vuelo", fecha: "2027-08-16", titulo: "Shanghái Pudong a Barcelona", estado: "hecho", detalle: "Air China CA839, directo. PVG T2 00:40 del lunes 16 a BCN T1 07:55" }
 ];
 let prev = null;
 dias.forEach(D => { if (D.duerme && D.duerme !== prev) { const txt = D.duerme.replace(/<[^>]+>/g, ""); reservas.push({ id: "r:h-" + slug(D.ciudad) + "-" + D.fecha, tipo: "hotel", fecha: D.fecha, titulo: D.ciudad + ": " + txt.split(/[,(]/)[0].trim(), detalle: D.duerme }); prev = D.duerme; } });
